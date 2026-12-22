@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrozenLake-Drone 无人机冰湖强化学习地面站</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+              <circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="2" opacity="0.85"/>
+              <circle cx="24" cy="8" r="5" stroke="currentColor" stroke-width="2" opacity="0.85"/>
+              <circle cx="8" cy="24" r="5" stroke="currentColor" stroke-width="2" opacity="0.55"/>
+              <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="2" opacity="0.55"/>
+              <path d="M9 9L23 23M23 9L9 23" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <polygon points="16,4 19,10 13,10" fill="currentColor"/>
+              <circle cx="16" cy="16" r="3.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">FrozenLake-Drone</span>
+            <span class="brand-sub">强化学习无人机冰湖地面站</span>
+          </div>
+        </div>
+
+        <div id="backend-badge" class="status-pill badge-safe" title="当前连接的无人机控制后端">
+          <span class="pulse-dot"></span>
+          <span id="backend-badge-text">模拟设备 · 离线安全模式</span>
+        </div>
+
+        <div id="sse-badge" class="status-pill badge-connecting" title="后端实时事件流状态">
+          <span class="pulse-dot"></span>
+          <span id="sse-badge-text">连接中...</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <nav class="tab-nav" role="tablist" aria-label="功能视图切换">
+          <button class="tab-btn active" data-tab="console" role="tab" aria-selected="true">主控台</button>
+          <button class="tab-btn" data-tab="replay" role="tab" aria-selected="false">历史回放</button>
+          <button class="tab-btn" data-tab="editor" role="tab" aria-selected="false">地图编辑</button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div id="outcome-badge" class="outcome-pill outcome-idle">待加载任务</div>
+        <button id="btn-theme" class="icon-btn" title="切换深海暗色 / 投影仪亮色模式">
+          <span id="theme-icon">☀</span>
+          <span id="theme-label">投影亮色</span>
+        </button>
+        <button id="btn-demo-hud" class="icon-btn btn-hud-toggle" title="切换录像大字全屏模式 (快捷键 H)">
+          <span>🎬</span>
+          <span id="hud-label">录像大字</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compatibility Warning Strip (hidden when empty) -->
+    <div id="compat-warning-bar" class="compat-warning-bar hidden" role="alert">
+      <span class="compat-icon">⚠</span>
+      <span id="compat-warning-text"></span>
+    </div>
+
+    <!-- Main Workspace (Console + Replay share canvas & HUD; Editor swaps main area) -->
+    <main id="workspace-main" class="workspace">
+      <!-- LEFT PANEL: Mission Config + Controls (or Replay List in Replay Tab) -->
+      <aside id="left-sidebar" class="sidebar">
+        <!-- Console Controls View -->
+        <div id="sidebar-console" class="sidebar-content">
+          <section class="panel-card">
+            <div class="card-header">
+              <h2>任务与模型配置</h2>
+              <span id="map-hash-chip" class="mono-chip" title="当前地图哈希">--</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="sel-map">冰湖地图</label>
+                <select id="sel-map"></select>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="sel-mode">运行模式</label>
+                  <select id="sel-mode">
+                    <option value="deterministic">确定性 Deterministic</option>
+                    <option value="stochastic">随机性 Stochastic</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sel-boundary">边界规则</label>
+                  <select id="sel-boundary">
+                    <option value="stay_in_place">stay_in_place (Gym)</option>
+                    <option value="resample_in_bounds">resample (PDF重采样)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="sel-model">策略模型</label>
+                <select id="sel-model">
+                  <option value="auto">auto · 自动匹配最佳模型</option>
+                </select>
+                <div id="model-summary" class="field-hint">将自动匹配对应地图与模式的最佳 Q-Learning 模型</div>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field">
+                  <label for="inp-seed">随机种子 Seed</label>
+                  <div class="seed-group">
+                    <input id="inp-seed" type="number" min="0" max="999999" value="42" placeholder="留空随机" />
+                    <button id="btn-rand-seed" type="button" class="mini-btn" title="随机换一个种子">🎲</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="sel-heading">机身朝向预设</label>
+                  <select id="sel-heading"></select>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="rng-interval">自动步速间隔</label>
+                  <span id="interval-val" class="mono-val">0.60 s</span>
+                </div>
+                <input id="rng-interval" type="range" min="0.15" max="2.00" step="0.05" value="0.60" />
+              </div>
+
+              <div class="checkbox-row">
+                <label class="check-item" title="启用 AprilTag 标签核对（离线模拟时配合异常注入演示冲突暂停）">
+                  <input id="chk-apriltag" type="checkbox" />
+                  <span>AprilTag 核对</span>
+                </label>
+                <label class="check-item" title="开启后拒绝加载与当前模式/边界规则不一致的模型">
+                  <input id="chk-strict" type="checkbox" />
+                  <span>严格兼容校验</span>
+                </label>
+              </div>
+
+              <button id="btn-load" class="btn btn-primary btn-full">
+                <span>⚡ 加载 / 应用配置</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="card-header">
+              <h2>飞行执行控制</h2>
+              <span id="running-indicator" class="status-tag tag-idle">就绪</span>
+            </div>
+
+            <div class="action-grid">
+              <button id="btn-start" class="btn btn-success">▶ 开始演示</button>
+              <button id="btn-pause" class="btn btn-warning">⏸ 暂停</button>
+              <button id="btn-step" class="btn btn-info">⏭ 单步执行</button>
+              <button id="btn-reset" class="btn btn-secondary">↺ 重置</button>
+            </div>
+
+            <div class="action-stack">
+              <button id="btn-save-ep" class="btn btn-outline btn-full">💾 导出本轮轨迹</button>
+              <button id="btn-abort" class="btn btn-danger btn-full">🛑 紧急降落 / 中止</button>
+            </div>
+          </section>
+
+          <!-- Collapsible Fault Injection Drawer -->
+          <details id="fault-drawer" class="panel-card fault-drawer">
+            <summary class="drawer-summary">
+              <span>🧪 离线异常注入测试（仅模拟设备）</span>
+              <span id="fault-armed-dot" class="fault-dot hidden">已预约</span>
+            </summary>
+            <div class="drawer-body">
+              <div id="pending-fault-banner" class="pending-fault-banner hidden"></div>
+              <p class="drawer-note">预约下一步触发指定异常，用于演示「位置不确定安全暂停 → 人工核对恢复 / 安全降落」完整闭环。</p>
+              <div class="fault-grid">
+                <button class="btn btn-fault" data-fault="timeout">⏱ 动作超时</button>
+                <button class="btn btn-fault" data-fault="failed_mid_flight">💥 飞行中失败</button>
+                <button class="btn btn-fault" data-fault="failed_before_send">🚫 发送前失败</button>
+                <button class="btn btn-fault" data-fault="aborted">⛔ 动作中止</button>
+              </div>
+              <div class="fault-tag-row">
+                <input id="inp-fault-tag" type="number" min="0" max="999" placeholder="Tag ID (可选)" />
+                <button class="btn btn-fault" data-fault="apriltag_mismatch">🏷 AprilTag 冲突</button>
+              </div>
+              <button class="btn btn-outline btn-full btn-sm" data-fault="clear">🧹 清除预约异常</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Replay Sidebar View -->
+        <div id="sidebar-replay" class="sidebar-content hidden">
+          <section class="panel-card replay-list-card">
+            <div class="card-header">
+              <h2>已保存历史轨迹</h2>
+              <button id="btn-refresh-episodes" class="mini-btn" title="刷新列表">↻</button>
+            </div>
+            <div id="replay-episode-list" class="episode-list">
+              <div class="empty-hint">暂无已保存轨迹，请先在主控台运行并导出。</div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- CENTER STAGE: High-DPI Arena Canvas -->
+      <section class="center-stage">
+        <!-- Replay Banner (visible only in replay tab) -->
+        <div id="replay-toolbar" class="replay-toolbar hidden">
+          <div class="replay-meta">
+            <span class="replay-pill">🎞 历史回放</span>
+            <span id="replay-title" class="replay-title">请选择左侧轨迹文件</span>
+          </div>
+          <div class="replay-controls">
+            <button id="btn-rep-first" class="mini-btn" title="首帧">⏮</button>
+            <button id="btn-rep-prev" class="mini-btn" title="上一步">◀</button>
+            <button id="btn-rep-play" class="mini-btn btn-rep-play" title="播放/暂停">▶ 播放</button>
+            <button id="btn-rep-next" class="mini-btn" title="下一步">▶</button>
+            <button id="btn-rep-last" class="mini-btn" title="末帧">⏭</button>
+            <input id="rng-replay" type="range" min="0" max="0" value="0" />
+            <span id="replay-frame-label" class="mono-val">0 / 0</span>
+            <select id="sel-replay-speed" title="回放倍速">
+              <option value="1200">0.5x</option>
+              <option value="650" selected>1.0x</option>
+              <option value="320">2.0x</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Canvas Top Overlay Toolbar -->
+        <div class="canvas-toolbar">
+          <div class="canvas-title-group">
+            <span id="stage-map-name" class="stage-map-name">未加载地图</span>
+            <span id="stage-mode-chip" class="mode-chip mode-det">Deterministic</span>
+            <span id="stage-algo-chip" class="mono-chip">--</span>
+          </div>
+          <div class="canvas-toggles">
+            <label class="toggle-pill" title="显示 Q 表每个安全格的最优动作方向箭头">
+              <input id="chk-show-policy" type="checkbox" checked />
+              <span>🧭 策略箭头</span>
+            </label>
+            <label class="toggle-pill" title="显示状态价值 V(s) 颜色热力图">
+              <input id="chk-show-values" type="checkbox" />
+              <span>🌡 价值 V(s)</span>
+            </label>
+            <button id="btn-view-mode" class="view-toggle-btn" title="切换 Gym 标准坐标系与实机飞手视角">
+              <span id="view-mode-text">📐 Gym视图 (0,0左上)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Demo HUD Floating Quick Controls (visible ONLY in Demo HUD mode) -->
+        <div id="hud-quick-bar" class="hud-quick-bar">
+          <button id="hud-btn-start" class="btn btn-success btn-sm">▶ 开始</button>
+          <button id="hud-btn-pause" class="btn btn-warning btn-sm">⏸ 暂停</button>
+          <button id="hud-btn-step" class="btn btn-info btn-sm">⏭ 单步</button>
+          <button id="hud-btn-reset" class="btn btn-secondary btn-sm">↺ 重置</button>
+          <button id="hud-btn-seed" class="btn btn-outline btn-sm">🎲 换种子</button>
+          <button id="hud-btn-abort" class="btn btn-danger btn-sm">🛑 急停降落</button>
+        </div>
+
+        <!-- Main Canvas Container -->
+        <div id="canvas-wrap" class="canvas-wrap">
+          <canvas id="lake-canvas" aria-label="FrozenLake 无人机轨迹可视化画布"></canvas>
+          <div id="canvas-empty-overlay" class="canvas-empty-overlay hidden">
+            <div class="empty-box">
+              <div class="empty-title">准备就绪</div>
+              <div class="empty-sub">点击左侧「加载 / 应用配置」初始化无人机任务</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canvas Legend Bar -->
+        <div class="canvas-legend">
+          <span class="legend-item"><i class="lg-box lg-start"></i>S 起点</span>
+          <span class="legend-item"><i class="lg-box lg-goal"></i>G 目标</span>
+          <span class="legend-item"><i class="lg-box lg-hole"></i>H 冰洞</span>
+          <span class="legend-item"><i class="lg-line lg-normal"></i>正常轨迹</span>
+          <span class="legend-item"><i class="lg-line lg-slip"></i>⚡ 随机偏移</span>
+          <span class="legend-item"><i class="lg-ring lg-block"></i>🧱 触界停留</span>
+          <span class="legend-item"><i class="lg-arrow">→</i>最优策略 π(s)</span>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Decision HUD + Safety Pause + Telemetry + Log -->
+      <aside class="right-panel">
+        <!-- SAFETY PAUSE / OPERATOR CONFIRMATION CARD (shown when outcome === 'paused') -->
+        <section id="pause-panel" class="panel-card pause-panel hidden" role="alertdialog" aria-labelledby="pause-title">
+          <div class="pause-header">
+            <span class="pause-icon">🚨</span>
+            <div>
+              <h2 id="pause-title">安全暂停 · 请人工核对无人机位置</h2>
+              <div class="pause-sub">未确认真实位置前禁止继续发送飞行指令</div>
+            </div>
+          </div>
+          <div id="pause-reason-text" class="pause-reason"></div>
+
+          <div class="pause-pos-grid">
+            <div class="pos-box">
+              <span class="pos-label">上次确认格</span>
+              <strong id="pause-cur-pos" class="mono-big">--</strong>
+            </div>
+            <div class="pos-box">
+              <span class="pos-label">预期目标格</span>
+              <strong id="pause-exp-pos" class="mono-big">--</strong>
+            </div>
+            <div id="pause-tag-box" class="pos-box pos-box-warn hidden">
+              <span class="pos-label">AprilTag 识别格</span>
+              <strong id="pause-tag-pos" class="mono-big">--</strong>
+            </div>
+          </div>
+
+          <div id="pause-quick-btns" class="pause-quick-btns"></div>
+
+          <div class="pause-manual-row">
+            <label>行 r <input id="inp-confirm-r" type="number" min="0" max="20" value="0" /></label>
+            <label>列 c <input id="inp-confirm-c" type="number" min="0" max="20" value="0" /></label>
+            <input id="inp-confirm-note" type="text" placeholder="备注（可选）" />
+          </div>
+
+          <div class="pause-actions">
+            <button id="btn-confirm-pos" class="btn btn-success">✓ 人工确认位置并恢复</button>
+            <button id="btn-pause-abort" class="btn btn-danger">🛑 安全降落并中止</button>
+          </div>
+        </section>
+
+        <!-- GIANT DECISION HUD CARD -->
+        <section class="panel-card decision-card">
+          <div class="card-header">
+            <h2>实时决策看板</h2>
+            <span id="decision-step-chip" class="mono-chip">Step 0</span>
+          </div>
+
+          <!-- Dynamic Status Banner (Slipped / Boundary Blocked / Outcome) -->
+          <div id="decision-alert" class="decision-alert hidden"></div>
+
+          <div class="decision-trio">
+            <div class="dec-box dec-intended">
+              <span class="dec-label">策略意图 Intended</span>
+              <div id="dec-intended-val" class="dec-value">--</div>
+              <span id="dec-intended-sub" class="dec-sub">等待决策</span>
+            </div>
+            <div id="dec-actual-box" class="dec-box dec-actual">
+              <span class="dec-label">实际转移 Actual</span>
+              <div id="dec-actual-val" class="dec-value">--</div>
+              <span id="dec-actual-sub" class="dec-sub">等待执行</span>
+            </div>
+            <div class="dec-box dec-body">
+              <span class="dec-label">机身 / 协议映射</span>
+              <div id="dec-body-val" class="dec-value dec-value-body">--</div>
+              <span id="dec-body-sub" class="dec-sub">dir=--</span>
+            </div>
+          </div>
+
+          <!-- 4-Action Q-Values Bar Chart -->
+          <div class="qbars-wrap">
+            <div class="qbars-header">
+              <span>当前格动作 Q 值分布 Q(s, a)</span>
+              <span id="qbars-state-label" class="mono-chip">s=--</span>
+            </div>
+            <div id="qbars-list" class="qbars-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI METRICS + POSITION / TELEMETRY -->
+        <section class="panel-card metrics-card">
+          <div class="kpi-grid">
+            <div class="kpi-item">
+              <span class="kpi-label">当前步数</span>
+              <strong id="kpi-steps" class="kpi-val">0 / --</strong>
+            </div>
+            <div class="kpi-item kpi-slip">
+              <span class="kpi-label">随机偏移</span>
+              <strong id="kpi-slips" class="kpi-val">0</strong>
+            </div>
+            <div class="kpi-item kpi-block">
+              <span class="kpi-label">触界停留</span>
+              <strong id="kpi-blocks" class="kpi-val">0</strong>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">累计奖励</span>
+              <strong id="kpi-reward" class="kpi-val">0.00</strong>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telem-row">
+              <span class="telem-key">位置来源</span>
+              <span id="pos-source-pill" class="pos-source-pill src-start">待初始化</span>
+            </div>
+            <div class="telem-chips">
+              <span id="telem-pos" class="telem-chip">格点: (0,0)</span>
+              <span id="telem-air" class="telem-chip">地面待命</span>
+              <span id="telem-bat" class="telem-chip">电量: --</span>
+              <span id="telem-alt" class="telem-chip">高度: --</span>
+              <span id="telem-tag" class="telem-chip">Tag: --</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP AUDIT LOG TABLE -->
+        <section id="log-card" class="panel-card log-card">
+          <div class="card-header">
+            <h2>闭环飞行日志</h2>
+            <span id="log-count-chip" class="mono-chip">0 条</span>
+          </div>
+          <div id="step-log-wrap" class="step-log-wrap">
+            <table class="step-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>起→止</th>
+                  <th>意图</th>
+                  <th>实际</th>
+                  <th>机身</th>
+                  <th>事件</th>
+                  <th>状态/来源</th>
+                </tr>
+              </thead>
+              <tbody id="step-log-body">
+                <tr><td colspan="7" class="empty-cell">尚无执行记录</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- MAP EDITOR VIEW (hidden unless editor tab active) -->
+    <main id="workspace-editor" class="editor-workspace hidden">
+      <section class="panel-card editor-sidebar">
+        <div class="card-header">
+          <h2>简易地图编辑器</h2>
+          <span class="mono-chip">JSON 导出</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="ed-name">地图标识名 (文件名)</label>
+            <input id="ed-name" type="text" value="custom_4x4" placeholder="如 custom_4x4" />
+          </div>
+          <div class="field">
+            <label for="ed-display">显示名称</label>
+            <input id="ed-display" type="text" value="自定义冰湖地图 4x4" placeholder="中文或英文名称" />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label for="ed-rows">行数 Rows</label>
+              <input id="ed-rows" type="number" min="2" max="12" value="4" />
+            </div>
+            <div class="field">
+              <label for="ed-cols">列数 Cols</label>
+              <input id="ed-cols" type="number" min="2" max="12" value="4" />
+            </div>
+          </div>
+
+          <div class="editor-size-presets">
+            <button id="btn-ed-resize" class="btn btn-secondary btn-sm">应用尺寸</button>
+            <button id="btn-ed-4x4" class="btn btn-outline btn-sm">4×4 模板</button>
+            <button id="btn-ed-8x8" class="btn btn-outline btn-sm">8×8 模板</button>
+            <button id="btn-ed-copy-cur" class="btn btn-outline btn-sm">复制当前图</button>
+          </div>
+
+          <div class="field">
+            <label>绘制画笔</label>
+            <div id="ed-brushes" class="brush-grid">
+              <button class="brush-btn active" data-brush="cycle">🔄 循环 F→H→S→G</button>
+              <button class="brush-btn" data-brush="F">❄ 安全冰 F</button>
+              <button class="brush-btn" data-brush="H">☠ 冰洞 H</button>
+              <button class="brush-btn" data-brush="S">🚩 起点 S</button>
+              <button class="brush-btn" data-brush="G">⭐ 目标 G</button>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="check-item">
+              <input id="chk-ed-weights" type="checkbox" />
+              <span>启用格子权重 cell_weights</span>
+            </label>
+          </div>
+          <div id="ed-weight-input-row" class="field hidden">
+            <label for="inp-ed-weight">右键/权重模式赋予权重值</label>
+            <input id="inp-ed-weight" type="number" step="0.1" min="0.1" max="10" value="1.8" />
+          </div>
+
+          <div id="ed-validation" class="ed-validation val-ok">
+            ✓ 连通性正常 · 最短安全路径：6 步
+          </div>
+
+          <button id="btn-ed-save" class="btn btn-primary btn-full">💾 校验并保存地图 JSON</button>
+        </div>
+      </section>
+
+      <section class="panel-card editor-board-card">
+        <div class="card-header">
+          <h2>交互式网格画板</h2>
+          <span class="field-hint">左键点击切换格点类型（启用权重后右键或 Shift+点击 修改格权重）</span>
+        </div>
+        <div id="ed-grid" class="ed-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
