@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "model_id": "vi_4x4_stoch_resample",
+  "created_at": "2026-12-22T09:32:28.219058+00:00",
+  "algorithm": "value_iteration",
+  "mode": "stochastic",
+  "is_slippery": true,
+  "boundary_policy": "resample_in_bounds",
+  "reward_config": {
+    "goal_reward": 1.0,
+    "hole_penalty": 0.0,
+    "step_cost": 0.0,
+    "use_cell_weights": false
+  },
+  "map": {
+    "name": "4x4_standard",
+    "display_name": "4x4 标准冰湖 (Gym FrozenLake 4x4)",
+    "rows": 4,
+    "cols": 4,
+    "grid": [
+      "SFFF",
+      "FHFH",
+      "FFFH",
+      "HFFG"
+    ],
+    "cell_weights": null,
+    "hash": "5b3b4f317d9f65cc",
+    "shortest_safe_path_length": 6
+  },
+  "training": {
+    "config": {
+      "algorithm": "value_iteration",
+      "episodes": 0,
+      "alpha": 0.0,
+      "alpha_min": 0.0,
+      "alpha_decay": 0.99992,
+      "gamma": 0.99,
+      "epsilon_start": 0.0,
+      "epsilon_min": 0.0,
+      "epsilon_decay_ratio": 0.85,
+      "epsilon_schedule": "linear",
+      "optimistic_init": 0.0,
+      "max_steps": 100,
+      "seed": 42,
+      "checkpoint_interval": 200
+    },
+    "training_time_sec": 0.0468,
+    "final_epsilon": 0.0,
+    "final_alpha": 0.0,
+    "vi_iterations": 398,
+    "vi_delta": 9.918510457396224e-11,
+    "learning_curve": [
+      {
+        "episode": 398,
+        "success_rate": 1.0,
+        "avg_reward": 0.633874967692727,
+        "avg_steps": 0.0,
+        "epsilon": 0.0
+      }
+    ]
+  },
+  "evaluation": {
+    "model_id": "vi_4x4_stoch_resample",
+    "algorithm": "value_iteration",
+    "map_name": "4x4_standard",
+    "map_hash": "5b3b4f317d9f65cc",
+    "mode": "stochastic",
+    "boundary_policy": "resample_in_bounds",
+    "reward_config": {
+      "goal_reward": 1.0,
+      "hole_penalty": 0.0,
+      "step_cost": 0.0,
+      "use_cell_weights": false
+    },
+    "num_episodes": 500,
+    "eval_seed": 2026,
+    "max_steps": 100,
+    "goal_count": 404,
+    "hole_count": 84,
+    "timeout_count": 12,
+    "success_rate": 0.808,
+    "hole_rate": 0.168,
+    "timeout_rate": 0.024,
+    "mean_reward": 0.808,
+    "std_reward": 0.39387,
+    "mean_steps_all": 29.048,
+    "std_steps_all": 21.61,
+    "mean_steps_success_only": 27.698,
+    "std_steps_success_only": 19.119,
+    "min_steps_success_only": 6,
+    "max_steps_success_only": 92,
+    "mean_slips_all": 23.332,
+    "mean_boundary_blocks_all": 0.0,
+    "shortest_safe_path_length": 6,
+    "training_time_sec": 0.0468
+  }
+}

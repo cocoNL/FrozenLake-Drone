@@ -1,0 +1,574 @@
+{
+  "schema_version": "1.0",
+  "model_id": "sarsa_8x8_det",
+  "created_at": "2026-12-22T09:31:44.687925+00:00",
+  "algorithm": "sarsa",
+  "mode": "deterministic",
+  "is_slippery": false,
+  "boundary_policy": "stay_in_place",
+  "reward_config": {
+    "goal_reward": 1.0,
+    "hole_penalty": 0.0,
+    "step_cost": 0.0,
+    "use_cell_weights": false
+  },
+  "map": {
+    "name": "8x8_standard",
+    "display_name": "8x8 标准冰湖 (Gym FrozenLake 8x8)",
+    "rows": 8,
+    "cols": 8,
+    "grid": [
+      "SFFFFFFF",
+      "FFFFFFFF",
+      "FFFHFFFF",
+      "FFFFFHFF",
+      "FFFHFFFF",
+      "FHHFFFHF",
+      "FHFFHFHF",
+      "FFFHFFFG"
+    ],
+    "cell_weights": null,
+    "hash": "b6acc2d95515a9eb",
+    "shortest_safe_path_length": 14
+  },
+  "training": {
+    "config": {
+      "algorithm": "sarsa",
+      "episodes": 18000,
+      "alpha": 0.25,
+      "alpha_min": 0.04,
+      "alpha_decay": 0.9999,
+      "gamma": 0.99,
+      "epsilon_start": 1.0,
+      "epsilon_min": 0.03,
+      "epsilon_decay_ratio": 0.82,
+      "epsilon_schedule": "linear",
+      "optimistic_init": 0.0,
+      "max_steps": 256,
+      "seed": 42,
+      "checkpoint_interval": 300
+    },
+    "training_time_sec": 0.9897,
+    "final_epsilon": 0.03,
+    "final_alpha": 0.04132,
+    "vi_iterations": null,
+    "vi_delta": null,
+    "learning_curve": [
+      {
+        "episode": 300,
+        "success_rate": 0.0067,
+        "avg_reward": 0.0067,
+        "avg_steps": 32.31,
+        "epsilon": 0.9804,
+        "alpha": 0.24261
+      },
+      {
+        "episode": 600,
+        "success_rate": 0.0033,
+        "avg_reward": 0.0033,
+        "avg_steps": 29.98,
+        "epsilon": 0.9606,
+        "alpha": 0.23544
+      },
+      {
+        "episode": 900,
+        "success_rate": 0.01,
+        "avg_reward": 0.01,
+        "avg_steps": 33.37,
+        "epsilon": 0.9409,
+        "alpha": 0.22848
+      },
+      {
+        "episode": 1200,
+        "success_rate": 0.01,
+        "avg_reward": 0.01,
+        "avg_steps": 37.05,
+        "epsilon": 0.9212,
+        "alpha": 0.22173
+      },
+      {
+        "episode": 1500,
+        "success_rate": 0.0067,
+        "avg_reward": 0.0067,
+        "avg_steps": 38.64,
+        "epsilon": 0.9015,
+        "alpha": 0.21518
+      },
+      {
+        "episode": 1800,
+        "success_rate": 0.0267,
+        "avg_reward": 0.0267,
+        "avg_steps": 38.84,
+        "epsilon": 0.8818,
+        "alpha": 0.20882
+      },
+      {
+        "episode": 2100,
+        "success_rate": 0.04,
+        "avg_reward": 0.04,
+        "avg_steps": 36.04,
+        "epsilon": 0.8621,
+        "alpha": 0.20264
+      },
+      {
+        "episode": 2400,
+        "success_rate": 0.0433,
+        "avg_reward": 0.0433,
+        "avg_steps": 36.69,
+        "epsilon": 0.8423,
+        "alpha": 0.19665
+      },
+      {
+        "episode": 2700,
+        "success_rate": 0.08,
+        "avg_reward": 0.08,
+        "avg_steps": 39.07,
+        "epsilon": 0.8226,
+        "alpha": 0.19084
+      },
+      {
+        "episode": 3000,
+        "success_rate": 0.0567,
+        "avg_reward": 0.0567,
+        "avg_steps": 38.35,
+        "epsilon": 0.8029,
+        "alpha": 0.1852
+      },
+      {
+        "episode": 3300,
+        "success_rate": 0.1,
+        "avg_reward": 0.1,
+        "avg_steps": 37.86,
+        "epsilon": 0.7832,
+        "alpha": 0.17973
+      },
+      {
+        "episode": 3600,
+        "success_rate": 0.13,
+        "avg_reward": 0.13,
+        "avg_steps": 38.9,
+        "epsilon": 0.7635,
+        "alpha": 0.17442
+      },
+      {
+        "episode": 3900,
+        "success_rate": 0.1733,
+        "avg_reward": 0.1733,
+        "avg_steps": 37.15,
+        "epsilon": 0.7438,
+        "alpha": 0.16926
+      },
+      {
+        "episode": 4200,
+        "success_rate": 0.2133,
+        "avg_reward": 0.2133,
+        "avg_steps": 39.04,
+        "epsilon": 0.724,
+        "alpha": 0.16426
+      },
+      {
+        "episode": 4500,
+        "success_rate": 0.2233,
+        "avg_reward": 0.2233,
+        "avg_steps": 35.59,
+        "epsilon": 0.7043,
+        "alpha": 0.1594
+      },
+      {
+        "episode": 4800,
+        "success_rate": 0.2633,
+        "avg_reward": 0.2633,
+        "avg_steps": 37.63,
+        "epsilon": 0.6846,
+        "alpha": 0.15469
+      },
+      {
+        "episode": 5100,
+        "success_rate": 0.3233,
+        "avg_reward": 0.3233,
+        "avg_steps": 36.34,
+        "epsilon": 0.6649,
+        "alpha": 0.15012
+      },
+      {
+        "episode": 5400,
+        "success_rate": 0.2967,
+        "avg_reward": 0.2967,
+        "avg_steps": 36.17,
+        "epsilon": 0.6452,
+        "alpha": 0.14568
+      },
+      {
+        "episode": 5700,
+        "success_rate": 0.31,
+        "avg_reward": 0.31,
+        "avg_steps": 37.74,
+        "epsilon": 0.6255,
+        "alpha": 0.14138
+      },
+      {
+        "episode": 6000,
+        "success_rate": 0.4,
+        "avg_reward": 0.4,
+        "avg_steps": 35.07,
+        "epsilon": 0.6058,
+        "alpha": 0.1372
+      },
+      {
+        "episode": 6300,
+        "success_rate": 0.3533,
+        "avg_reward": 0.3533,
+        "avg_steps": 34.29,
+        "epsilon": 0.586,
+        "alpha": 0.13314
+      },
+      {
+        "episode": 6600,
+        "success_rate": 0.4,
+        "avg_reward": 0.4,
+        "avg_steps": 32.68,
+        "epsilon": 0.5663,
+        "alpha": 0.12921
+      },
+      {
+        "episode": 6900,
+        "success_rate": 0.4733,
+        "avg_reward": 0.4733,
+        "avg_steps": 31.81,
+        "epsilon": 0.5466,
+        "alpha": 0.12539
+      },
+      {
+        "episode": 7200,
+        "success_rate": 0.4667,
+        "avg_reward": 0.4667,
+        "avg_steps": 33.36,
+        "epsilon": 0.5269,
+        "alpha": 0.12168
+      },
+      {
+        "episode": 7500,
+        "success_rate": 0.5533,
+        "avg_reward": 0.5533,
+        "avg_steps": 28.54,
+        "epsilon": 0.5072,
+        "alpha": 0.11809
+      },
+      {
+        "episode": 7800,
+        "success_rate": 0.52,
+        "avg_reward": 0.52,
+        "avg_steps": 31.14,
+        "epsilon": 0.4875,
+        "alpha": 0.1146
+      },
+      {
+        "episode": 8100,
+        "success_rate": 0.62,
+        "avg_reward": 0.62,
+        "avg_steps": 27.47,
+        "epsilon": 0.4677,
+        "alpha": 0.11121
+      },
+      {
+        "episode": 8400,
+        "success_rate": 0.65,
+        "avg_reward": 0.65,
+        "avg_steps": 29.36,
+        "epsilon": 0.448,
+        "alpha": 0.10792
+      },
+      {
+        "episode": 8700,
+        "success_rate": 0.6567,
+        "avg_reward": 0.6567,
+        "avg_steps": 25.94,
+        "epsilon": 0.4283,
+        "alpha": 0.10473
+      },
+      {
+        "episode": 9000,
+        "success_rate": 0.6433,
+        "avg_reward": 0.6433,
+        "avg_steps": 29.49,
+        "epsilon": 0.4086,
+        "alpha": 0.10164
+      },
+      {
+        "episode": 9300,
+        "success_rate": 0.6567,
+        "avg_reward": 0.6567,
+        "avg_steps": 26.93,
+        "epsilon": 0.3889,
+        "alpha": 0.09863
+      },
+      {
+        "episode": 9600,
+        "success_rate": 0.7,
+        "avg_reward": 0.7,
+        "avg_steps": 24.49,
+        "epsilon": 0.3692,
+        "alpha": 0.09572
+      },
+      {
+        "episode": 9900,
+        "success_rate": 0.7267,
+        "avg_reward": 0.7267,
+        "avg_steps": 23.28,
+        "epsilon": 0.3495,
+        "alpha": 0.09289
+      },
+      {
+        "episode": 10200,
+        "success_rate": 0.6667,
+        "avg_reward": 0.6667,
+        "avg_steps": 33.19,
+        "epsilon": 0.3297,
+        "alpha": 0.09014
+      },
+      {
+        "episode": 10500,
+        "success_rate": 0.79,
+        "avg_reward": 0.79,
+        "avg_steps": 21.82,
+        "epsilon": 0.31,
+        "alpha": 0.08748
+      },
+      {
+        "episode": 10800,
+        "success_rate": 0.74,
+        "avg_reward": 0.74,
+        "avg_steps": 26.68,
+        "epsilon": 0.2903,
+        "alpha": 0.08489
+      },
+      {
+        "episode": 11100,
+        "success_rate": 0.8433,
+        "avg_reward": 0.8433,
+        "avg_steps": 20.42,
+        "epsilon": 0.2706,
+        "alpha": 0.08239
+      },
+      {
+        "episode": 11400,
+        "success_rate": 0.83,
+        "avg_reward": 0.83,
+        "avg_steps": 25.8,
+        "epsilon": 0.2509,
+        "alpha": 0.07995
+      },
+      {
+        "episode": 11700,
+        "success_rate": 0.82,
+        "avg_reward": 0.82,
+        "avg_steps": 27.11,
+        "epsilon": 0.2312,
+        "alpha": 0.07759
+      },
+      {
+        "episode": 12000,
+        "success_rate": 0.86,
+        "avg_reward": 0.86,
+        "avg_steps": 20.26,
+        "epsilon": 0.2114,
+        "alpha": 0.07529
+      },
+      {
+        "episode": 12300,
+        "success_rate": 0.7833,
+        "avg_reward": 0.7833,
+        "avg_steps": 36.77,
+        "epsilon": 0.1917,
+        "alpha": 0.07307
+      },
+      {
+        "episode": 12600,
+        "success_rate": 0.8733,
+        "avg_reward": 0.8733,
+        "avg_steps": 17.52,
+        "epsilon": 0.172,
+        "alpha": 0.07091
+      },
+      {
+        "episode": 12900,
+        "success_rate": 0.91,
+        "avg_reward": 0.91,
+        "avg_steps": 18.43,
+        "epsilon": 0.1523,
+        "alpha": 0.06881
+      },
+      {
+        "episode": 13200,
+        "success_rate": 0.92,
+        "avg_reward": 0.92,
+        "avg_steps": 16.79,
+        "epsilon": 0.1326,
+        "alpha": 0.06678
+      },
+      {
+        "episode": 13500,
+        "success_rate": 0.88,
+        "avg_reward": 0.88,
+        "avg_steps": 23.12,
+        "epsilon": 0.1129,
+        "alpha": 0.06481
+      },
+      {
+        "episode": 13800,
+        "success_rate": 0.9367,
+        "avg_reward": 0.9367,
+        "avg_steps": 16.93,
+        "epsilon": 0.0932,
+        "alpha": 0.06289
+      },
+      {
+        "episode": 14100,
+        "success_rate": 0.9733,
+        "avg_reward": 0.9733,
+        "avg_steps": 15.27,
+        "epsilon": 0.0734,
+        "alpha": 0.06103
+      },
+      {
+        "episode": 14400,
+        "success_rate": 0.97,
+        "avg_reward": 0.97,
+        "avg_steps": 17.07,
+        "epsilon": 0.0537,
+        "alpha": 0.05923
+      },
+      {
+        "episode": 14700,
+        "success_rate": 0.97,
+        "avg_reward": 0.97,
+        "avg_steps": 14.67,
+        "epsilon": 0.034,
+        "alpha": 0.05748
+      },
+      {
+        "episode": 15000,
+        "success_rate": 0.92,
+        "avg_reward": 0.92,
+        "avg_steps": 25.72,
+        "epsilon": 0.03,
+        "alpha": 0.05578
+      },
+      {
+        "episode": 15300,
+        "success_rate": 0.98,
+        "avg_reward": 0.98,
+        "avg_steps": 14.38,
+        "epsilon": 0.03,
+        "alpha": 0.05413
+      },
+      {
+        "episode": 15600,
+        "success_rate": 0.9867,
+        "avg_reward": 0.9867,
+        "avg_steps": 14.48,
+        "epsilon": 0.03,
+        "alpha": 0.05253
+      },
+      {
+        "episode": 15900,
+        "success_rate": 0.99,
+        "avg_reward": 0.99,
+        "avg_steps": 14.49,
+        "epsilon": 0.03,
+        "alpha": 0.05098
+      },
+      {
+        "episode": 16200,
+        "success_rate": 0.9767,
+        "avg_reward": 0.9767,
+        "avg_steps": 14.48,
+        "epsilon": 0.03,
+        "alpha": 0.04947
+      },
+      {
+        "episode": 16500,
+        "success_rate": 0.9833,
+        "avg_reward": 0.9833,
+        "avg_steps": 14.44,
+        "epsilon": 0.03,
+        "alpha": 0.04801
+      },
+      {
+        "episode": 16800,
+        "success_rate": 0.98,
+        "avg_reward": 0.98,
+        "avg_steps": 14.49,
+        "epsilon": 0.03,
+        "alpha": 0.04659
+      },
+      {
+        "episode": 17100,
+        "success_rate": 0.9767,
+        "avg_reward": 0.9767,
+        "avg_steps": 15.01,
+        "epsilon": 0.03,
+        "alpha": 0.04521
+      },
+      {
+        "episode": 17400,
+        "success_rate": 0.9367,
+        "avg_reward": 0.9367,
+        "avg_steps": 28.88,
+        "epsilon": 0.03,
+        "alpha": 0.04388
+      },
+      {
+        "episode": 17700,
+        "success_rate": 0.98,
+        "avg_reward": 0.98,
+        "avg_steps": 14.44,
+        "epsilon": 0.03,
+        "alpha": 0.04258
+      },
+      {
+        "episode": 18000,
+        "success_rate": 0.98,
+        "avg_reward": 0.98,
+        "avg_steps": 14.39,
+        "epsilon": 0.03,
+        "alpha": 0.04132
+      }
+    ]
+  },
+  "evaluation": {
+    "model_id": "sarsa_8x8_det",
+    "algorithm": "sarsa",
+    "map_name": "8x8_standard",
+    "map_hash": "b6acc2d95515a9eb",
+    "mode": "deterministic",
+    "boundary_policy": "stay_in_place",
+    "reward_config": {
+      "goal_reward": 1.0,
+      "hole_penalty": 0.0,
+      "step_cost": 0.0,
+      "use_cell_weights": false
+    },
+    "num_episodes": 20,
+    "eval_seed": 2026,
+    "max_steps": 256,
+    "goal_count": 20,
+    "hole_count": 0,
+    "timeout_count": 0,
+    "success_rate": 1.0,
+    "hole_rate": 0.0,
+    "timeout_rate": 0.0,
+    "mean_reward": 1.0,
+    "std_reward": 0.0,
+    "mean_steps_all": 14.0,
+    "std_steps_all": 0.0,
+    "mean_steps_success_only": 14.0,
+    "std_steps_success_only": 0.0,
+    "min_steps_success_only": 14,
+    "max_steps_success_only": 14,
+    "mean_slips_all": 0.0,
+    "mean_boundary_blocks_all": 0.0,
+    "shortest_safe_path_length": 14,
+    "training_time_sec": 0.9897
+  }
+}

@@ -1,0 +1,5679 @@
+{
+  "episode_id": "ep_20261222_093547_33f01e",
+  "map_name": "8x8_standard",
+  "map_hash": "b6acc2d95515a9eb",
+  "rows": 8,
+  "cols": 8,
+  "grid": [
+    "SFFFFFFF",
+    "FFFFFFFF",
+    "FFFHFFFF",
+    "FFFFFHFF",
+    "FFFHFFFF",
+    "FHHFFFHF",
+    "FHFFHFHF",
+    "FFFHFFFG"
+  ],
+  "mode": "stochastic",
+  "boundary_policy": "stay_in_place",
+  "algorithm": "q_learning",
+  "model_id": "qlearning_8x8_stoch",
+  "backend": "mock",
+  "seed": 42,
+  "outcome": "goal",
+  "total_steps": 120,
+  "slip_count": 81,
+  "boundary_block_count": 36,
+  "total_reward": 1.0,
+  "started_at": "2026-12-22T09:35:47.176835+00:00",
+  "finished_at": "2026-12-22T09:35:47.190555+00:00",
+  "trajectory": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      7
+    ]
+  ],
+  "steps": [
+    {
+      "step_index": 1,
+      "timestamp_iso": "2026-12-22T09:35:47.177339+00:00",
+      "prev_state": 0,
+      "prev_pos": [
+        0,
+        0
+      ],
+      "intended_action": 3,
+      "intended_action_name": "up",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 3）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 3,
+      "elapsed_sec": 0.0,
+      "next_state": 1,
+      "next_pos": [
+        0,
+        1
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.40603,
+        0.40716,
+        0.40732,
+        0.41445
+      ]
+    },
+    {
+      "step_index": 2,
+      "timestamp_iso": "2026-12-22T09:35:47.177859+00:00",
+      "prev_state": 1,
+      "prev_pos": [
+        0,
+        1
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 1,
+      "next_pos": [
+        0,
+        1
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.41403,
+        0.41823,
+        0.4291,
+        0.4191
+      ]
+    },
+    {
+      "step_index": 3,
+      "timestamp_iso": "2026-12-22T09:35:47.177859+00:00",
+      "prev_state": 1,
+      "prev_pos": [
+        0,
+        1
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 4）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 4,
+      "elapsed_sec": 0.0,
+      "next_state": 2,
+      "next_pos": [
+        0,
+        2
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.41403,
+        0.41823,
+        0.4291,
+        0.4191
+      ]
+    },
+    {
+      "step_index": 4,
+      "timestamp_iso": "2026-12-22T09:35:47.178456+00:00",
+      "prev_state": 2,
+      "prev_pos": [
+        0,
+        2
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 5）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 5,
+      "elapsed_sec": 0.0,
+      "next_state": 3,
+      "next_pos": [
+        0,
+        3
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.43091,
+        0.4364,
+        0.44682,
+        0.43763
+      ]
+    },
+    {
+      "step_index": 5,
+      "timestamp_iso": "2026-12-22T09:35:47.178456+00:00",
+      "prev_state": 3,
+      "prev_pos": [
+        0,
+        3
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 6）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 6,
+      "elapsed_sec": 0.0,
+      "next_state": 4,
+      "next_pos": [
+        0,
+        4
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.45113,
+        0.45605,
+        0.46797,
+        0.45734
+      ]
+    },
+    {
+      "step_index": 6,
+      "timestamp_iso": "2026-12-22T09:35:47.178456+00:00",
+      "prev_state": 4,
+      "prev_pos": [
+        0,
+        4
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 4,
+      "next_pos": [
+        0,
+        4
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.47258,
+        0.48021,
+        0.49106,
+        0.47893
+      ]
+    },
+    {
+      "step_index": 7,
+      "timestamp_iso": "2026-12-22T09:35:47.178456+00:00",
+      "prev_state": 4,
+      "prev_pos": [
+        0,
+        4
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 7）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 7,
+      "elapsed_sec": 0.0,
+      "next_state": 12,
+      "next_pos": [
+        1,
+        4
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.47258,
+        0.48021,
+        0.49106,
+        0.47893
+      ]
+    },
+    {
+      "step_index": 8,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 12,
+      "prev_pos": [
+        1,
+        4
+      ],
+      "intended_action": 3,
+      "intended_action_name": "up",
+      "executed_action": 0,
+      "executed_action_name": "left",
+      "body_direction": "left",
+      "protocol_dir": 3,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身左移(54 cm) 完成（编号 8）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 8,
+      "elapsed_sec": 0.0,
+      "next_state": 11,
+      "next_pos": [
+        1,
+        3
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.44707,
+        0.45816,
+        0.46433,
+        0.48394
+      ]
+    },
+    {
+      "step_index": 9,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 11,
+      "prev_pos": [
+        1,
+        3
+      ],
+      "intended_action": 3,
+      "intended_action_name": "up",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 9）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 9,
+      "elapsed_sec": 0.0,
+      "next_state": 12,
+      "next_pos": [
+        1,
+        4
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.30458,
+        0.28432,
+        0.29676,
+        0.45923
+      ]
+    },
+    {
+      "step_index": 10,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 12,
+      "prev_pos": [
+        1,
+        4
+      ],
+      "intended_action": 3,
+      "intended_action_name": "up",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 10）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 10,
+      "elapsed_sec": 0.0,
+      "next_state": 13,
+      "next_pos": [
+        1,
+        5
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.44707,
+        0.45816,
+        0.46433,
+        0.48394
+      ]
+    },
+    {
+      "step_index": 11,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 13,
+      "prev_pos": [
+        1,
+        5
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 11）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 11,
+      "elapsed_sec": 0.0,
+      "next_state": 14,
+      "next_pos": [
+        1,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.49043,
+        0.4954,
+        0.5171,
+        0.49789
+      ]
+    },
+    {
+      "step_index": 12,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 14,
+      "prev_pos": [
+        1,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 12）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 12,
+      "elapsed_sec": 0.0,
+      "next_state": 6,
+      "next_pos": [
+        0,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52963,
+        0.53167,
+        0.54703,
+        0.52682
+      ]
+    },
+    {
+      "step_index": 13,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 6,
+      "prev_pos": [
+        0,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 6,
+      "next_pos": [
+        0,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.51965,
+        0.52194,
+        0.53716,
+        0.51988
+      ]
+    },
+    {
+      "step_index": 14,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 6,
+      "prev_pos": [
+        0,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 6,
+      "next_pos": [
+        0,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.51965,
+        0.52194,
+        0.53716,
+        0.51988
+      ]
+    },
+    {
+      "step_index": 15,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 6,
+      "prev_pos": [
+        0,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 6,
+      "next_pos": [
+        0,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.51965,
+        0.52194,
+        0.53716,
+        0.51988
+      ]
+    },
+    {
+      "step_index": 16,
+      "timestamp_iso": "2026-12-22T09:35:47.178979+00:00",
+      "prev_state": 6,
+      "prev_pos": [
+        0,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 6,
+      "next_pos": [
+        0,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.51965,
+        0.52194,
+        0.53716,
+        0.51988
+      ]
+    },
+    {
+      "step_index": 17,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 6,
+      "prev_pos": [
+        0,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 13）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 13,
+      "elapsed_sec": 0.0,
+      "next_state": 7,
+      "next_pos": [
+        0,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.51965,
+        0.52194,
+        0.53716,
+        0.51988
+      ]
+    },
+    {
+      "step_index": 18,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 7,
+      "prev_pos": [
+        0,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 14）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 14,
+      "elapsed_sec": 0.0,
+      "next_state": 15,
+      "next_pos": [
+        1,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.5285,
+        0.52791,
+        0.5427,
+        0.52621
+      ]
+    },
+    {
+      "step_index": 19,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 15,
+      "prev_pos": [
+        1,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 15,
+      "next_pos": [
+        1,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.54259,
+        0.55878,
+        0.54378,
+        0.53937
+      ]
+    },
+    {
+      "step_index": 20,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 15,
+      "prev_pos": [
+        1,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 15）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 15,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.54259,
+        0.55878,
+        0.54378,
+        0.53937
+      ]
+    },
+    {
+      "step_index": 21,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 16）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 16,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 22,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 23,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 17）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 17,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 24,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 18）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 18,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 25,
+      "timestamp_iso": "2026-12-22T09:35:47.179986+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 19）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 19,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 26,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 20）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 20,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 27,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 28,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 21）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 21,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 29,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 22）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 22,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 30,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 31,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 32,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 23）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 23,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 33,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 24）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 24,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 34,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 35,
+      "timestamp_iso": "2026-12-22T09:35:47.181134+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 25）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 25,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 36,
+      "timestamp_iso": "2026-12-22T09:35:47.182141+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 26）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 26,
+      "elapsed_sec": 0.015,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 37,
+      "timestamp_iso": "2026-12-22T09:35:47.182141+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 27）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 27,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 38,
+      "timestamp_iso": "2026-12-22T09:35:47.182141+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 28）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 28,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 39,
+      "timestamp_iso": "2026-12-22T09:35:47.182141+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 29）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 29,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 40,
+      "timestamp_iso": "2026-12-22T09:35:47.182141+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 41,
+      "timestamp_iso": "2026-12-22T09:35:47.182648+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 30）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 30,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 42,
+      "timestamp_iso": "2026-12-22T09:35:47.182648+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 31）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 31,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 43,
+      "timestamp_iso": "2026-12-22T09:35:47.182648+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 32）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 32,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 44,
+      "timestamp_iso": "2026-12-22T09:35:47.182648+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 45,
+      "timestamp_iso": "2026-12-22T09:35:47.182648+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 33）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 33,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 46,
+      "timestamp_iso": "2026-12-22T09:35:47.182648+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 34）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 34,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 47,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 48,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 35）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 35,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 49,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 50,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 51,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 52,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 0,
+      "executed_action_name": "left",
+      "body_direction": "left",
+      "protocol_dir": 3,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身左移(54 cm) 完成（编号 36）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 36,
+      "elapsed_sec": 0.0,
+      "next_state": 22,
+      "next_pos": [
+        2,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 53,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 22,
+      "prev_pos": [
+        2,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 37）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 37,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.53179,
+        0.54246,
+        0.56235,
+        0.53264
+      ]
+    },
+    {
+      "step_index": 54,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 38）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 38,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 55,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 56,
+      "timestamp_iso": "2026-12-22T09:35:47.183154+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 39）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 39,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 57,
+      "timestamp_iso": "2026-12-22T09:35:47.184159+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 58,
+      "timestamp_iso": "2026-12-22T09:35:47.184159+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 40）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 40,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 59,
+      "timestamp_iso": "2026-12-22T09:35:47.184159+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 41）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 41,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 60,
+      "timestamp_iso": "2026-12-22T09:35:47.184159+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 42）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 42,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 61,
+      "timestamp_iso": "2026-12-22T09:35:47.184159+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 43）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 43,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 62,
+      "timestamp_iso": "2026-12-22T09:35:47.184666+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 63,
+      "timestamp_iso": "2026-12-22T09:35:47.184666+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 44）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 44,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 64,
+      "timestamp_iso": "2026-12-22T09:35:47.184666+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 45）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 45,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 65,
+      "timestamp_iso": "2026-12-22T09:35:47.184666+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 46）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 46,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 66,
+      "timestamp_iso": "2026-12-22T09:35:47.184666+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 47）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 47,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 67,
+      "timestamp_iso": "2026-12-22T09:35:47.185174+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 48）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 48,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 68,
+      "timestamp_iso": "2026-12-22T09:35:47.185174+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 69,
+      "timestamp_iso": "2026-12-22T09:35:47.185174+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 49）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 49,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 70,
+      "timestamp_iso": "2026-12-22T09:35:47.185174+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 71,
+      "timestamp_iso": "2026-12-22T09:35:47.185174+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 50）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 50,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 72,
+      "timestamp_iso": "2026-12-22T09:35:47.185174+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 51）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 51,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 73,
+      "timestamp_iso": "2026-12-22T09:35:47.185174+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 74,
+      "timestamp_iso": "2026-12-22T09:35:47.185174+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 52）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 52,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 75,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 53）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 53,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 76,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 77,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 54）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 54,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 78,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 55）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 55,
+      "elapsed_sec": 0.0,
+      "next_state": 55,
+      "next_pos": [
+        6,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 79,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 55,
+      "prev_pos": [
+        6,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 55,
+      "next_pos": [
+        6,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.5772,
+        0.6039,
+        0.87228,
+        0.52183
+      ]
+    },
+    {
+      "step_index": 80,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 55,
+      "prev_pos": [
+        6,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 56）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 56,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.5772,
+        0.6039,
+        0.87228,
+        0.52183
+      ]
+    },
+    {
+      "step_index": 81,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 57）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 57,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 82,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 83,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 58）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 58,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 84,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 59）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 59,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 85,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 86,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 60）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 60,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 87,
+      "timestamp_iso": "2026-12-22T09:35:47.186184+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 61）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 61,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 88,
+      "timestamp_iso": "2026-12-22T09:35:47.187480+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 62）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 62,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 89,
+      "timestamp_iso": "2026-12-22T09:35:47.187480+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 63）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 63,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 90,
+      "timestamp_iso": "2026-12-22T09:35:47.187480+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 64）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 64,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 91,
+      "timestamp_iso": "2026-12-22T09:35:47.187480+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 92,
+      "timestamp_iso": "2026-12-22T09:35:47.187480+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 65）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 65,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 93,
+      "timestamp_iso": "2026-12-22T09:35:47.188003+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 94,
+      "timestamp_iso": "2026-12-22T09:35:47.188003+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 66）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 66,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 95,
+      "timestamp_iso": "2026-12-22T09:35:47.188003+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 67）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 67,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 96,
+      "timestamp_iso": "2026-12-22T09:35:47.188003+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 0,
+      "executed_action_name": "left",
+      "body_direction": "left",
+      "protocol_dir": 3,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身左移(54 cm) 完成（编号 68）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 68,
+      "elapsed_sec": 0.0,
+      "next_state": 22,
+      "next_pos": [
+        2,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 97,
+      "timestamp_iso": "2026-12-22T09:35:47.188003+00:00",
+      "prev_state": 22,
+      "prev_pos": [
+        2,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 69）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 69,
+      "elapsed_sec": 0.0,
+      "next_state": 30,
+      "next_pos": [
+        3,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.53179,
+        0.54246,
+        0.56235,
+        0.53264
+      ]
+    },
+    {
+      "step_index": 98,
+      "timestamp_iso": "2026-12-22T09:35:47.188523+00:00",
+      "prev_state": 30,
+      "prev_pos": [
+        3,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 70）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 70,
+      "elapsed_sec": 0.0,
+      "next_state": 22,
+      "next_pos": [
+        2,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.34712,
+        0.34704,
+        0.57374,
+        0.35833
+      ]
+    },
+    {
+      "step_index": 99,
+      "timestamp_iso": "2026-12-22T09:35:47.188523+00:00",
+      "prev_state": 22,
+      "prev_pos": [
+        2,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 71）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 71,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.53179,
+        0.54246,
+        0.56235,
+        0.53264
+      ]
+    },
+    {
+      "step_index": 100,
+      "timestamp_iso": "2026-12-22T09:35:47.188523+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 0,
+      "executed_action_name": "left",
+      "body_direction": "left",
+      "protocol_dir": 3,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身左移(54 cm) 完成（编号 72）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 72,
+      "elapsed_sec": 0.0,
+      "next_state": 22,
+      "next_pos": [
+        2,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 101,
+      "timestamp_iso": "2026-12-22T09:35:47.188523+00:00",
+      "prev_state": 22,
+      "prev_pos": [
+        2,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 73）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 73,
+      "elapsed_sec": 0.0,
+      "next_state": 14,
+      "next_pos": [
+        1,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.53179,
+        0.54246,
+        0.56235,
+        0.53264
+      ]
+    },
+    {
+      "step_index": 102,
+      "timestamp_iso": "2026-12-22T09:35:47.188523+00:00",
+      "prev_state": 14,
+      "prev_pos": [
+        1,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 74）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 74,
+      "elapsed_sec": 0.0,
+      "next_state": 22,
+      "next_pos": [
+        2,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52963,
+        0.53167,
+        0.54703,
+        0.52682
+      ]
+    },
+    {
+      "step_index": 103,
+      "timestamp_iso": "2026-12-22T09:35:47.189034+00:00",
+      "prev_state": 22,
+      "prev_pos": [
+        2,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 75）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 75,
+      "elapsed_sec": 0.0,
+      "next_state": 14,
+      "next_pos": [
+        1,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.53179,
+        0.54246,
+        0.56235,
+        0.53264
+      ]
+    },
+    {
+      "step_index": 104,
+      "timestamp_iso": "2026-12-22T09:35:47.189034+00:00",
+      "prev_state": 14,
+      "prev_pos": [
+        1,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 76）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 76,
+      "elapsed_sec": 0.0,
+      "next_state": 22,
+      "next_pos": [
+        2,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52963,
+        0.53167,
+        0.54703,
+        0.52682
+      ]
+    },
+    {
+      "step_index": 105,
+      "timestamp_iso": "2026-12-22T09:35:47.189034+00:00",
+      "prev_state": 22,
+      "prev_pos": [
+        2,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 77）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 77,
+      "elapsed_sec": 0.0,
+      "next_state": 14,
+      "next_pos": [
+        1,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.53179,
+        0.54246,
+        0.56235,
+        0.53264
+      ]
+    },
+    {
+      "step_index": 106,
+      "timestamp_iso": "2026-12-22T09:35:47.189034+00:00",
+      "prev_state": 14,
+      "prev_pos": [
+        1,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "back",
+      "protocol_dir": 2,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身后飞(54 cm) 完成（编号 78）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 78,
+      "elapsed_sec": 0.0,
+      "next_state": 6,
+      "next_pos": [
+        0,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52963,
+        0.53167,
+        0.54703,
+        0.52682
+      ]
+    },
+    {
+      "step_index": 107,
+      "timestamp_iso": "2026-12-22T09:35:47.189034+00:00",
+      "prev_state": 6,
+      "prev_pos": [
+        0,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 6,
+      "next_pos": [
+        0,
+        6
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.51965,
+        0.52194,
+        0.53716,
+        0.51988
+      ]
+    },
+    {
+      "step_index": 108,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 6,
+      "prev_pos": [
+        0,
+        6
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "right",
+      "protocol_dir": 4,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身右移(54 cm) 完成（编号 79）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 79,
+      "elapsed_sec": 0.0,
+      "next_state": 7,
+      "next_pos": [
+        0,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.51965,
+        0.52194,
+        0.53716,
+        0.51988
+      ]
+    },
+    {
+      "step_index": 109,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 7,
+      "prev_pos": [
+        0,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 7,
+      "next_pos": [
+        0,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.5285,
+        0.52791,
+        0.5427,
+        0.52621
+      ]
+    },
+    {
+      "step_index": 110,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 7,
+      "prev_pos": [
+        0,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 3,
+      "executed_action_name": "up",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 7,
+      "next_pos": [
+        0,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.5285,
+        0.52791,
+        0.5427,
+        0.52621
+      ]
+    },
+    {
+      "step_index": 111,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 7,
+      "prev_pos": [
+        0,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 80）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 80,
+      "elapsed_sec": 0.0,
+      "next_state": 15,
+      "next_pos": [
+        1,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.5285,
+        0.52791,
+        0.5427,
+        0.52621
+      ]
+    },
+    {
+      "step_index": 112,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 15,
+      "prev_pos": [
+        1,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": true,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 15,
+      "next_pos": [
+        1,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.54259,
+        0.55878,
+        0.54378,
+        0.53937
+      ]
+    },
+    {
+      "step_index": 113,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 15,
+      "prev_pos": [
+        1,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 81）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 81,
+      "elapsed_sec": 0.0,
+      "next_state": 23,
+      "next_pos": [
+        2,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.54259,
+        0.55878,
+        0.54378,
+        0.53937
+      ]
+    },
+    {
+      "step_index": 114,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 23,
+      "prev_pos": [
+        2,
+        7
+      ],
+      "intended_action": 1,
+      "intended_action_name": "down",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": false,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 82）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 82,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.57215,
+        0.58355,
+        0.57907,
+        0.5605
+      ]
+    },
+    {
+      "step_index": 115,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 116,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 2,
+      "executed_action_name": "right",
+      "body_direction": "hold",
+      "protocol_dir": null,
+      "slipped": false,
+      "boundary_blocked": true,
+      "resampled_count": 0,
+      "action_status": "held_in_place",
+      "command_message": "Mock 原地悬停保持，未下发移动指令。",
+      "ack_received": true,
+      "order_count": null,
+      "elapsed_sec": 0.0,
+      "next_state": 31,
+      "next_pos": [
+        3,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 117,
+      "timestamp_iso": "2026-12-22T09:35:47.189548+00:00",
+      "prev_state": 31,
+      "prev_pos": [
+        3,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 83）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 83,
+      "elapsed_sec": 0.0,
+      "next_state": 39,
+      "next_pos": [
+        4,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.60364,
+        0.61979,
+        0.63182,
+        0.58932
+      ]
+    },
+    {
+      "step_index": 118,
+      "timestamp_iso": "2026-12-22T09:35:47.190555+00:00",
+      "prev_state": 39,
+      "prev_pos": [
+        4,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 84）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 84,
+      "elapsed_sec": 0.0,
+      "next_state": 47,
+      "next_pos": [
+        5,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.63595,
+        0.65538,
+        0.68876,
+        0.60778
+      ]
+    },
+    {
+      "step_index": 119,
+      "timestamp_iso": "2026-12-22T09:35:47.190555+00:00",
+      "prev_state": 47,
+      "prev_pos": [
+        5,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 85）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 85,
+      "elapsed_sec": 0.0,
+      "next_state": 55,
+      "next_pos": [
+        6,
+        7
+      ],
+      "cell_type": "F",
+      "reward": 0.0,
+      "cumulative_reward": 0.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.52464,
+        0.51054,
+        0.7706,
+        0.50874
+      ]
+    },
+    {
+      "step_index": 120,
+      "timestamp_iso": "2026-12-22T09:35:47.190555+00:00",
+      "prev_state": 55,
+      "prev_pos": [
+        6,
+        7
+      ],
+      "intended_action": 2,
+      "intended_action_name": "right",
+      "executed_action": 1,
+      "executed_action_name": "down",
+      "body_direction": "forward",
+      "protocol_dir": 1,
+      "slipped": true,
+      "boundary_blocked": false,
+      "resampled_count": 0,
+      "action_status": "success",
+      "command_message": "Mock 执行 机身前飞(54 cm) 完成（编号 86）；位置按已执行动作推算。",
+      "ack_received": true,
+      "order_count": 86,
+      "elapsed_sec": 0.0,
+      "next_state": 63,
+      "next_pos": [
+        7,
+        7
+      ],
+      "cell_type": "G",
+      "reward": 1.0,
+      "cumulative_reward": 1.0,
+      "position_source": "dead_reckoning",
+      "position_uncertain": false,
+      "apriltag_id": null,
+      "apriltag_pos": null,
+      "apriltag_matched": null,
+      "paused_reason": null,
+      "q_values": [
+        0.5772,
+        0.6039,
+        0.87228,
+        0.52183
+      ]
+    }
+  ],
+  "notes": ""
+}
