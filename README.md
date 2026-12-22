@@ -1,5 +1,7 @@
 # FrozenLake-Drone｜无人机飞越冰湖强化学习控制系统
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 中山大学智能工程学院 · 智能机器人实验（第 16～17 周大作业）
 负责人（项目搭建 / 算法与训练 / 可视化与集成）：**曹淇涵（A）** · 协作分工见组内分工计划（B 飞行控制 / C 场地与视频 / D 实验与报告）。
 
@@ -118,3 +120,10 @@ python -m frozenlake_drone eval --model qlearning_4x4_stoch --episodes 500 --see
    - 运行 `pytest -v` 全部通过（无真机依赖，不触碰真实串口）；
    - 不提交 `.venv/`、`__pycache__/`、临时抓包大日志、密钥凭据或课程原始 PPT/视频文件；
    - 若修改地图或控制参数，附上模拟演示验证记录或现场实测记录表。
+
+---
+
+## 五、许可证（License）
+
+本项目采用 **MIT + NO CLAUDE License（`MITNC-1.0` / `LicenseRef-MITNC-1.0`）**，详见根目录 [LICENSE](LICENSE) 文件。
+
