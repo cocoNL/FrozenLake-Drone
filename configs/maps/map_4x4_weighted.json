@@ -1,0 +1,19 @@
+{
+  "name": "4x4_weighted",
+  "display_name": "4x4 加权安全路径冰湖 (扩展)",
+  "description": "在标准 4x4 冰湖相同障碍布局下为冰格赋予路径权重（紧邻冰洞的格点代价更高），用于训练最短且远离冰洞边缘的安全飞行路径。",
+  "grid": [
+    "SFFF",
+    "FHFH",
+    "FFFH",
+    "HFFG"
+  ],
+  "cell_weights": [
+    [1.0, 1.8, 1.2, 1.8],
+    [1.8, 0.0, 2.5, 0.0],
+    [1.5, 1.8, 1.8, 0.0],
+    [0.0, 1.8, 1.2, 1.0]
+  ],
+  "tag_map": {},
+  "notes": "与 4x4_standard 共用同一实体锥桶场地；cell_weights 仅在启用 weighted step_cost 时作用于奖励函数。"
+}

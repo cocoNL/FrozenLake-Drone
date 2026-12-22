@@ -1,0 +1,18 @@
+{
+  "name": "8x8_standard",
+  "display_name": "8x8 标准冰湖 (Gym FrozenLake 8x8)",
+  "description": "Gym / Gymnasium 标准 8x8 冰湖地图，与 Deterministic 示例视频 10 锥桶场地布局完全一致。",
+  "grid": [
+    "SFFFFFFF",
+    "FFFFFFFF",
+    "FFFHFFFF",
+    "FFFFFHFF",
+    "FFFHFFFF",
+    "FHHFFFHF",
+    "FHFFHFHF",
+    "FFFHFFFG"
+  ],
+  "cell_weights": null,
+  "tag_map": {},
+  "notes": "标准 8x8 地图理论最短安全步数为 14 步；无步长惩罚时 Q-Learning 可能收敛到较长安全路径。"
+}

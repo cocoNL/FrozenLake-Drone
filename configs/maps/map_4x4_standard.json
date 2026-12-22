@@ -1,0 +1,14 @@
+{
+  "name": "4x4_standard",
+  "display_name": "4x4 标准冰湖 (Gym FrozenLake 4x4)",
+  "description": "Gym / Gymnasium 标准 4x4 冰湖地图，与课程课件第30页、第十六周说明文档及 Stochastic 示例视频场地布局完全一致。",
+  "grid": [
+    "SFFF",
+    "FHFH",
+    "FFFH",
+    "HFFG"
+  ],
+  "cell_weights": null,
+  "tag_map": {},
+  "notes": "场地标定完成后，C 可在 tag_map 中填入 {\"<tag_id>\": [row, col]} 启用可选 AprilTag 位置核对。"
+}

@@ -1,0 +1,35 @@
+{
+  "arena_name": "lab_default_uncalibrated",
+  "calibrated": false,
+  "notes": "以下参数为基于第十三周实飞记录与示例视频的默认参考值，进实验室后须由 B/C 实测校准并更新。",
+  "cell_size_cm": 54,
+  "takeoff_height_cm": 70,
+  "cruise_speed_cm_s": 30,
+  "step_settle_sec": 2.5,
+  "command_ack_timeout_sec": 3.0,
+  "motion_timeout_sec": 6.0,
+  "min_battery_voltage_v": 3.65,
+  "ground_altitude_max_cm": 12,
+  "heading_preset": "course_pdf_pilot_view",
+  "heading_preset_options": [
+    "course_pdf_pilot_view",
+    "facing_up",
+    "facing_down",
+    "facing_right",
+    "facing_left"
+  ],
+  "serial": {
+    "port": "COM5",
+    "baudrate": 500000,
+    "resend_interval_sec": 0.1,
+    "telemetry_stale_sec": 0.8
+  },
+  "apriltag": {
+    "enabled": false,
+    "vision_mode": 3,
+    "sample_window_sec": 0.8,
+    "min_consistent_samples": 3,
+    "pause_on_mismatch": true,
+    "notes": "标签家族（TAG36H11/TAG36H10）与 tag_id->(row,col) 映射现场验证前默认关闭，不依赖 AprilTag。"
+  }
+}

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frozenlake-drone"
+version = "0.1.0"
+description = "Reinforcement Learning (Q-Learning / SARSA / Double Q-Learning / Value Iteration) for FH0C Drone Navigating FrozenLake with Offline Simulation, Real-Time Visualization, and Serial Driver"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "gymnasium>=1.0.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+frozenlake-drone = "frozenlake_drone.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

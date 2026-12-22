@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local secrets & runtime scratch
+.env
+.env.*
+*.key
+*.pem
+logs/
+tmp/
+*.jsonl
+
+# Keep curated verified models & report charts, ignore ad-hoc scratch outputs
+outputs/scratch/
+outputs/ui_runs/
