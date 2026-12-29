@@ -1,0 +1,18 @@
+{
+  "unweighted": {
+    "success": 1.0,
+    "hole": 0.0,
+    "timeout": 0.0,
+    "steps": 6.0,
+    "cost": 18.0,
+    "success_steps": 6.0
+  },
+  "weighted": {
+    "success": 1.0,
+    "hole": 0.0,
+    "timeout": 0.0,
+    "steps": 6.0,
+    "cost": 6.0,
+    "success_steps": 6.0
+  }
+}

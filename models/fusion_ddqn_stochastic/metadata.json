@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "model_id": "fusion_ddqn_stochastic",
+  "algorithm": "Double DQN",
+  "mode": "stochastic",
+  "is_slippery": true,
+  "boundary_policy": "stay_in_place",
+  "reward_config": {
+    "goal_reward": 1.0,
+    "hole_penalty": 0.0,
+    "step_cost": 0.0,
+    "use_cell_weights": false
+  },
+  "map": {
+    "name": "4x4_standard",
+    "display_name": "4x4 标准冰湖 (Gym FrozenLake 4x4)",
+    "description": "Gym / Gymnasium 标准 4x4 冰湖地图，与课程课件第30页、第十六周说明文档及 Stochastic 示例视频场地布局完全一致。",
+    "grid": [
+      "SFFF",
+      "FHFH",
+      "FFFH",
+      "HFFG"
+    ],
+    "cell_weights": null,
+    "tag_map": {},
+    "notes": "场地标定完成后，C 可在 tag_map 中填入 {\"<tag_id>\": [row, col]} 启用可选 AprilTag 位置核对。",
+    "hash": "5b3b4f317d9f65cc",
+    "rows": 4,
+    "cols": 4
+  },
+  "training": {
+    "seed": 79,
+    "checkpoint": 48000,
+    "validation_score": 0.7345281333333333,
+    "learning_curve": [
+      {
+        "transitions": 8000,
+        "success": 0.13266666666666665,
+        "hole": 0.8366666666666667,
+        "timeout": 0.030666666666666665,
+        "steps": 31.024,
+        "cost": 31.024,
+        "success_steps": 30.63819095477387,
+        "episodes": 1500
+      },
+      {
+        "transitions": 16000,
+        "success": 0.5873333333333334,
+        "hole": 0.25466666666666665,
+        "timeout": 0.158,
+        "steps": 50.071333333333335,
+        "cost": 50.071333333333335,
+        "success_steps": 40.5266742338252,
+        "episodes": 1500
+      },
+      {
+        "transitions": 24000,
+        "success": 0.566,
+        "hole": 0.114,
+        "timeout": 0.32,
+        "steps": 62.278666666666666,
+        "cost": 62.278666666666666,
+        "success_steps": 43.88339222614841,
+        "episodes": 1500
+      },
+      {
+        "transitions": 32000,
+        "success": 0.644,
+        "hole": 0.292,
+        "timeout": 0.064,
+        "steps": 40.8,
+        "cost": 40.8,
+        "success_steps": 36.537267080745345,
+        "episodes": 1500
+      },
+      {
+        "transitions": 40000,
+        "success": 0.644,
+        "hole": 0.292,
+        "timeout": 0.064,
+        "steps": 40.8,
+        "cost": 40.8,
+        "success_steps": 36.537267080745345,
+        "episodes": 1500
+      },
+      {
+        "transitions": 48000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 56000,
+        "success": 0.45866666666666667,
+        "hole": 0.5333333333333333,
+        "timeout": 0.008,
+        "steps": 26.742,
+        "cost": 26.742,
+        "success_steps": 27.867732558139537,
+        "episodes": 1500
+      },
+      {
+        "transitions": 64000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 72000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 80000,
+        "success": 0.7313333333333333,
+        "hole": 0.20866666666666667,
+        "timeout": 0.06,
+        "steps": 41.732,
+        "cost": 41.732,
+        "success_steps": 37.83226982680036,
+        "episodes": 1500
+      },
+      {
+        "transitions": 88000,
+        "success": 0.5146666666666667,
+        "hole": 0.454,
+        "timeout": 0.03133333333333333,
+        "steps": 33.34,
+        "cost": 33.34,
+        "success_steps": 32.79922279792746,
+        "episodes": 1500
+      },
+      {
+        "transitions": 96000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 104000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 112000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 120000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 128000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 136000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 144000,
+        "success": 0.45866666666666667,
+        "hole": 0.5333333333333333,
+        "timeout": 0.008,
+        "steps": 26.742,
+        "cost": 26.742,
+        "success_steps": 27.867732558139537,
+        "episodes": 1500
+      },
+      {
+        "transitions": 152000,
+        "success": 0.7386666666666667,
+        "hole": 0.194,
+        "timeout": 0.06733333333333333,
+        "steps": 41.385333333333335,
+        "cost": 41.385333333333335,
+        "success_steps": 37.354693140794225,
+        "episodes": 1500
+      },
+      {
+        "transitions": 160000,
+        "success": 0.7313333333333333,
+        "hole": 0.20866666666666667,
+        "timeout": 0.06,
+        "steps": 41.732,
+        "cost": 41.732,
+        "success_steps": 37.83226982680036,
+        "episodes": 1500
+      }
+    ]
+  },
+  "evaluation": {
+    "success": 0.731,
+    "hole": 0.2026,
+    "timeout": 0.0664,
+    "steps": 41.6636,
+    "cost": 41.6636,
+    "success_steps": 37.65321477428181,
+    "episodes": 10000,
+    "success_rate": 0.731
+  }
+}

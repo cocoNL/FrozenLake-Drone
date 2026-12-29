@@ -210,14 +210,19 @@ class MissionRunner:
                 self._emit("error")
                 return spd
 
-            to = self.controller.takeoff(self.arena.takeoff_height_cm)
+            # Until the result is known, an interrupted command may already have taken effect.
+            self.in_air = True
+            try:
+                to = self.controller.takeoff(self.arena.takeoff_height_cm)
+            except BaseException:
+                self.abort_and_land("起飞过程中出现异常")
+                raise
             self.last_command_result = to
             if to.status != ActionStatus.SUCCESS:
                 self.outcome = EpisodeOutcome.ABORTED
                 self.finished_at = _utc_now()
                 self.notes = f"起飞失败: {to.message}"
-                self.controller.disconnect()
-                self.connected = False
+                self._land_and_finalize()
                 self._emit("error")
                 return to
 
@@ -425,7 +430,12 @@ class MissionRunner:
         try:
             if self.in_air:
                 res = self.controller.land()
-                self.in_air = False
+                if res.status == ActionStatus.SUCCESS:
+                    self.in_air = False
+                else:
+                    self.position_uncertain = True
+                    self.outcome = EpisodeOutcome.ABORTED
+                    self.notes += " | 降落未确认，请飞手接管：" + res.message
         finally:
             if self.connected:
                 try:
