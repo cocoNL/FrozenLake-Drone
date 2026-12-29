@@ -1,0 +1,15 @@
+﻿fault,moves,land_sent,landing,outcome,reason
+battery,0,False,not_requested,aborted,起飞前自检未通过: 起飞前自检拦截：电池电压过低 (3.20V < 3.65V)，禁止起飞。
+ground,0,False,not_requested,aborted,起飞前自检未通过: 起飞前自检拦截：地面高度读数异常 (-27 cm，允许范围 0..12 cm)，禁止起飞。
+no_base,0,False,not_requested,aborted,起飞前自检未通过: 起飞前自检失败：未收到新鲜 Fh0cBase 遥测（超时阈值 0.80s），请检查遥控器连接与无人机上电状态。
+takeoff_ack,0,True,success,aborted,起飞失败: 起飞(70 cm)未确认: 等待回执超时
+no_lift,0,True,success,aborted,起飞失败: 收到回执但未确认到位，停止移动
+move_ack,1,True,success,aborted,"动作状态=timeout 且位置不确定（原格 (0, 0) -> 目标格 (0, 1)）：机身右移(54 cm) 等待回执超时；无人机可能已收到并移动，位置不确定，必须暂停并人工核对。。已暂停，请现场核对位置后人工确认或安全降落。"
+no_motion,1,True,success,aborted,"动作状态=timeout 且位置不确定（原格 (0, 0) -> 目标格 (0, 1)）：收到回执但未确认到位，停止移动。已暂停，请现场核对位置后人工确认或安全降落。"
+drift,1,True,success,aborted,"动作状态=timeout 且位置不确定（原格 (0, 0) -> 目标格 (0, 1)）：收到回执但未确认到位，停止移动。已暂停，请现场核对位置后人工确认或安全降落。"
+low_in_air,1,True,success,aborted,动作被中止: 机身右移(54 cm) 异常中断: 电压低于设定值
+disconnect,1,False,failed,aborted,动作被中止: 机身右移(54 cm) 异常中断: 遥测断流 | 降落未确认，请飞手接管：串口已断开，无法确认降落，请飞手接管。
+stale,1,True,timeout,aborted,"动作状态=timeout 且位置不确定（原格 (0, 0) -> 目标格 (0, 1)）：机身右移(54 cm) 等待回执超时；无人机可能已收到并移动，位置不确定，必须暂停并人工核对。。已暂停，请现场核对位置后人工确认或安全降落。 | 降落未确认，请飞手接管：降落未确认 (编号 4, ACK=False)，请飞手立即接管。"
+wrong_tag,1,True,success,aborted,"AprilTag 位置不一致：识别到 tag_id=100 -> (0, 0)，与推算位置 (0, 1) 不符（采样 3 次）。"
+landing_high,6,True,timeout,aborted," | 降落未确认，请飞手接管：降落未确认 (编号 9, ACK=True)，请飞手立即接管。"
+landing_ack,6,True,timeout,aborted," | 降落未确认，请飞手接管：降落未确认 (编号 9, ACK=False)，请飞手立即接管。"

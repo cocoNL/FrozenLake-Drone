@@ -1,0 +1,6 @@
+﻿name,frames,seconds,bytes,distinct_1fps,label,goal,cost,steps,seed,slip,height_cm,image,note,result
+01_guarded,1466,61.08,23080592,61,4×4 边界保护,15,18,18,2,2/3,-0.015,01_guarded_52.jpg,过滤越界方向后重新分配概率，18 步到达第 15 格。,RunComplete
+02_weighted,1627,67.79,25241797,68,8×8 加权避障,63,90,24,2,25%,-0.006,02_weighted_56.jpg,25% 侧滑。通行代价依格点分别为 1、3 或 5，控制台逐步累加。,RunComplete
+03_adaptive,1602,66.75,25386539,67,8×8 自适应,63,90,24,2,50%,0,03_adaptive_56.jpg,50% 侧滑。每次用实测位置确认格点，再更新六种候选侧滑概率的权重，最终估计为 51.26%。,RunComplete
+04_stochastic,1303,54.29,18665507,54,4×4 标准随机,15,20,20,0,2/3,0,04_stochastic_46.jpg,边界允许原地停留。本轮 20 次决策包含 4 次原地停留。,RunComplete
+05_fixed50,1715,71.45,26942336,71,8×8 固定 Q,63,102,30,2,50%,-0.02,05_fixed50_63.jpg,50% 侧滑。复用在 25% 扰动下训练的加权 Q 表，对照组和自适应组均用种子 2。,RunComplete

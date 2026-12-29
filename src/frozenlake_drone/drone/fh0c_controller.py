@@ -420,7 +420,12 @@ class FH0CSerialDroneController(DroneController):
                         self._connected = False
                 break
             try:
-                transport.write(frame)
+                # Serialize cancellation against an already-woken writer.
+                with self._tx_lock:
+                    if self._latest_cmd is not frame:
+                        continue
+                    if transport.write(frame) != len(frame):
+                        raise OSError("串口帧写入不完整")
             except Exception as exc:
                 with self._state_lock:
                     if not self._stop_event.is_set():
@@ -554,7 +559,16 @@ class FH0CSerialDroneController(DroneController):
         if not self._connected or self._link_error is not None:
             return ActionStatus.FAILED, False, self._link_error or "串口未连接"
 
+        sent_after = self._clock()
         self._set_active_command(frame)
+        try:
+            return self._await_ack(order_count, timeout_sec, sent_after)
+        finally:
+            with self._tx_lock:
+                if self._latest_cmd is frame:
+                    self._latest_cmd = None
+
+    def _await_ack(self, order_count, timeout_sec, sent_after):
         deadline = self._clock() + max(0.05, float(timeout_sec))
 
         while self._clock() < deadline:
@@ -565,6 +579,7 @@ class FH0CSerialDroneController(DroneController):
             base = self._parser.get_base()
             if (
                 base is not None
+                and base.received_at >= sent_after
                 and base.order_count == order_count
                 and self._parser.is_base_fresh(self.arena.serial.telemetry_stale_sec)
             ):
@@ -828,16 +843,17 @@ class FH0CSerialDroneController(DroneController):
     def land(self) -> CommandResult:
         t0 = self._clock()
         if not self._connected or self._transport is None or not self._transport.is_open:
-            self._in_air = False
             self._set_active_command(None)
             return CommandResult(
-                status=ActionStatus.SUCCESS,
-                message="串口未连接或已在地面，无需发送降落指令。",
+                status=ActionStatus.FAILED,
+                position_uncertain=True,
+                message="串口已断开，无法确认降落，请飞手接管。",
                 elapsed_sec=self._clock() - t0,
             )
 
         frame, seq = self._builder.build_land()
         # Allow landing even when _abort_event was triggered by emergency_stop.
+        sent_after = self._clock()
         self._set_active_command(frame)
         deadline = self._clock() + max(0.1, float(self.arena.command_ack_timeout_sec))
         ack = False
@@ -845,19 +861,34 @@ class FH0CSerialDroneController(DroneController):
             if self._link_error is not None or not self._connected:
                 break
             base = self._parser.get_base()
-            if base is not None and base.order_count == seq:
+            if base is not None and base.received_at >= sent_after and base.order_count == seq:
                 ack = True
                 break
             time.sleep(0.01)
 
         self._set_active_command(None)
-        self._in_air = False
+        # Command acknowledgement only establishes receipt. Require fresh altitude samples.
+        grounded = 0
+        timestamp = sent_after
+        deadline = self._clock() + self.arena.motion_timeout_sec
+        while ack and self._connected and self._clock() < deadline:
+            sample = self.get_telemetry()
+            if sample and not sample.stale and sample.timestamp > timestamp:
+                timestamp = sample.timestamp
+                grounded = grounded + 1 if 0 <= sample.altitude_cm <= self.arena.ground_altitude_max_cm else 0
+                if grounded >= 3:
+                    break
+            time.sleep(0.01)
+        confirmed = ack and grounded >= 3
+        if confirmed:
+            self._in_air = False
         return CommandResult(
-            status=ActionStatus.SUCCESS if ack else ActionStatus.TIMEOUT,
+            status=ActionStatus.SUCCESS if confirmed else ActionStatus.TIMEOUT,
+            position_uncertain=not confirmed,
             message=(
-                f"降落指令已收到编号 {seq} 回传，已安全落地。"
-                if ack
-                else f"已发送降落指令(编号 {seq})但未收到回传，请现场确认已安全着陆。"
+                f"降落编号 {seq} 已回传，连续三帧达到地面高度范围，请目视确认。"
+                if confirmed
+                else f"降落未确认 (编号 {seq}, ACK={ack})，请飞手立即接管。"
             ),
             order_count=seq,
             ack_received=ack,
@@ -955,7 +986,7 @@ class FH0CSerialDroneController(DroneController):
         deadline = self._clock() + max(0.02, win)
 
         counts: Counter[int] = Counter()
-        last_seen_ts: float = -1.0
+        last_seen_ts: float = self._clock()
 
         while True:
             vis = self._parser.get_vision()
@@ -965,6 +996,8 @@ class FH0CSerialDroneController(DroneController):
                 and self._parser.is_vision_fresh(stale_sec)
             ):
                 last_seen_ts = vis.received_at
+                if not vis.apriltag_detected or vis.tag_id not in counts:
+                    counts.clear()
                 if vis.apriltag_detected:
                     counts[vis.tag_id] += 1
                     if counts[vis.tag_id] >= needed:

@@ -1,0 +1,608 @@
+{
+  "version": {
+    "levelsAlgorithm": 3
+  },
+  "area": {
+    "H": 4,
+    "X": 6,
+    "Y": 6
+  },
+  "globalOffset": {
+    "X": 3,
+    "Y": 3
+  },
+  "areaMapPath": "assets/textures/6x6.jpg",
+  "barrierLibPath": "assets/module/area_1.glb",
+  "barrierOffset": {
+    "X": 0,
+    "Y": 0
+  },
+  "barriers": [
+    {
+      "comment": "cell-0",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 1.0,
+      "y": 1.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#22C9DE",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-1",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 1.0,
+      "y": 2.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-2",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 1.0,
+      "y": 3.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-3",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 1.0,
+      "y": 4.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-4",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 2.0,
+      "y": 1.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-5",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 2.0,
+      "y": 2.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#D64955",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-6",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 2.0,
+      "y": 3.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-7",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 2.0,
+      "y": 4.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#D64955",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-8",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 3.0,
+      "y": 1.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-9",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 3.0,
+      "y": 2.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-10",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 3.0,
+      "y": 3.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-11",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 3.0,
+      "y": 4.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#D64955",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-12",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 4.0,
+      "y": 1.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#D64955",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-13",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 4.0,
+      "y": 2.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-14",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 4.0,
+      "y": 3.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#C6E8F4",
+      "noPhysics": true
+    },
+    {
+      "comment": "cell-15",
+      "type": "template",
+      "template": {
+        "type": "RectanglePipePanel",
+        "rectanglePipePanel": {
+          "x": 9.200000000000001,
+          "y": 9.200000000000001,
+          "radius": 0.05,
+          "radialSegments": 8
+        }
+      },
+      "x": 4.0,
+      "y": 4.0,
+      "h": 0.025,
+      "rX": 90,
+      "rY": 0,
+      "rZ": 0,
+      "color": "#33B875",
+      "noPhysics": true
+    }
+  ],
+  "levelsAlgorithm": {
+    "timeline": {}
+  },
+  "levels": [],
+  "levelsTable": [],
+  "levelsCodeJS": "",
+  "tagsOffset": {
+    "X": 0,
+    "Y": 0
+  },
+  "tags": [
+    {
+      "tag": "00 S",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#22C9DE",
+      "x": 1.0,
+      "y": 1.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "01 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 1.0,
+      "y": 2.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "02 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 1.0,
+      "y": 3.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "03 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 1.0,
+      "y": 4.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "04 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 2.0,
+      "y": 1.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "05 H",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#D64955",
+      "x": 2.0,
+      "y": 2.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "06 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 2.0,
+      "y": 3.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "07 H",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#D64955",
+      "x": 2.0,
+      "y": 4.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "08 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 3.0,
+      "y": 1.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "09 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 3.0,
+      "y": 2.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "10 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 3.0,
+      "y": 3.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "11 H",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#D64955",
+      "x": 3.0,
+      "y": 4.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "12 H",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#D64955",
+      "x": 4.0,
+      "y": 1.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "13 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 4.0,
+      "y": 2.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "14 F",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#C6E8F4",
+      "x": 4.0,
+      "y": 3.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    },
+    {
+      "tag": "15 G",
+      "w": 0.84,
+      "l": 0.84,
+      "d": 0.01,
+      "color": "#33B875",
+      "x": 4.0,
+      "y": 4.0,
+      "h": 0.01,
+      "rY": 0,
+      "rX": 90,
+      "rZ": 0
+    }
+  ],
+  "airplaneOffset": {
+    "X": 0,
+    "Y": 0
+  },
+  "airplanes": [
+    {
+      "typeName": "FH0A",
+      "addr": "COM5",
+      "x": 1.0,
+      "y": 1.0,
+      "h": 0,
+      "rY": -90,
+      "rX": 0,
+      "rZ": 0
+    }
+  ],
+  "takeoffArea": {
+    "x": [
+      0.8,
+      1.2
+    ],
+    "y": [
+      0.8,
+      1.2
+    ],
+    "h": [
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+*.aux
+*.log
+*.out
+*.toc
+field_logs/
+field_config.json
+results/integration/*.json
+results/platform_sdk/*/*.mp4
+!results/platform_sdk/*/*_trace.mp4

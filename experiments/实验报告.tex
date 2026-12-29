@@ -1,0 +1,471 @@
+\documentclass[UTF8,a4paper,zihao=5,fontset=windows]{ctexart}
+\usepackage[left=2.35cm,right=2.35cm,top=2.5cm,bottom=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,float,xcolor,hyperref,fancyhdr,listings}
+\definecolor{ink}{HTML}{183B60}
+\definecolor{light}{HTML}{E6EEF6}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={无人机飞越冰湖实验报告},pdfauthor={FrozenLake-Drone}}
+\ctexset{section={format=\Large\bfseries\color{ink}},subsection={format=\large\bfseries\color{ink}}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.18em}
+\setlength{\textfloatsep}{9pt}
+\setlength{\intextsep}{8pt}
+\setlength{\abovecaptionskip}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\graphicspath{{results/figures/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 智能机器人技术课程大作业}
+\fancyhead[R]{\small 无人机飞越冰湖}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{light},breaklines=true,showstringspaces=false,columns=fullflexible,frame=none}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\input{results/report_core.tex}
+\input{results/report_q.tex}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.6cm}
+{\Large 中山大学智能工程学院\par}
+\vspace{1.2cm}
+{\color{ink}\rule{\textwidth}{1.3pt}\par}
+\vspace{1.15cm}
+{\zihao{1}\bfseries 无人机飞越冰湖\par}
+\vspace{.45cm}
+{\zihao{3} 强化学习飞行决策与实时轨迹可视化\par}
+\vspace{.9cm}
+{\large 智能机器人技术课程实验报告\par}
+\vspace{1.0cm}
+\includegraphics[width=.93\textwidth]{policy_and_paths.png}
+\vspace{1.0cm}
+{\large FrozenLake-Drone \quad 公开实验版\par}
+\vfill
+{\large 2026 年 12 月\par}
+\end{titlepage}
+
+\section*{摘要}
+本实验将四旋翼无人机在冰湖网格中的飞行决策建模为有限状态马尔可夫决策过程，分别研究确定性运动、随机侧滑以及适用于实机演示的边界保护随机运动。采用 Q-learning、Expected SARSA、Dyna-Q、DQN 与 Double DQN 进行训练，并以随机策略和价值迭代为对照。所有基础算法使用相同的 16 万步环境交互预算及五个随机种子，每个模型在独立的 10000 回合上评价。通过解析概率传播核对蒙特卡罗结果，避免仅凭一次飞行展示判断性能。
+
+Q-learning 在 4×4 确定性冰湖中达到 100\% 成功率并完成 6 步最短安全路径。标准随机环境成功率为 $73.99\%$，边界保护环境成功率为 $81.35\%$，两者均接近有限时域理论上限。在加权路径实验中，学习策略将同样六步飞行的累计代价从 18 降至 6。8×8 扩展实验通过势函数奖励塑形显著改善稀疏奖励下的探索，三种表格算法的成功率均达到 100\%，最短路径为 14 步。
+
+系统提供实时地图、当前位置、目标、策略动作、实际动作和飞行轨迹可视化，并导出了可直接导入课程平台的单文件飞行控制程序。仿真训练、独立评测、软件飞行链路和异常处理已完成验证，课程原生模拟平台完成了六步确定性飞行与位置反馈核验，实体无人机飞行及其他原生场景仍需验收。
+
+\noindent\textbf{关键词}\quad FrozenLake，Q-learning，Double DQN，随机侧滑，奖励塑形，无人机控制
+
+\section{实验目的与任务}
+课程第16、17周要求在 Gym 冰湖环境中完成 Deterministic 与 Stochastic 两类强化学习训练，生成飞行决策并将模型转用于无人机。系统需实时显示网格地图、当前格、历史轨迹与目标，完成报告与代码提交。实验以课程要求的 4×4 地图为主体，增加随机转移对照、基于学习模型的规划、深度强化学习、不同侧滑强度、加权代价和 8×8 地图扩展。
+
+\begin{table}[H]\centering
+\caption{课题要求及实验完成情况}
+\begin{tabularx}{\textwidth}{p{4.6cm}X p{2.3cm}}\toprule
+评分项（各20分）&对应成果&验证状态\\\midrule
+仿真模型训练和代码&三个动力学模式、五类算法、模型与评测记录&已验证\\
+实机飞行演示&平台脚本、FH0C 驱动、标定与两种模式控制&待现场验收\\
+电脑端实时位置&地图、格号、轨迹、动作与串口遥测&离线已验证\\
+深入结果分析&多种子、精确概率、鲁棒性、加权、消融&已完成\\
+报告规范及清晰度&算法、数据、运行指引、问题分析与附代码&已完成\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{冰湖环境与无人机决策建模}
+\subsection{状态、动作与奖励}
+地图采用课程标准布局
+\begin{center}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{cccc}
+\colorbox{light}{0\,S}&1\,F&2\,F&3\,F\\
+4\,F&\colorbox{red!14}{5\,H}&6\,F&\colorbox{red!14}{7\,H}\\
+8\,F&9\,F&10\,F&\colorbox{red!14}{11\,H}\\
+\colorbox{red!14}{12\,H}&13\,F&14\,F&\colorbox{green!18}{15\,G}\\
+\end{tabular}
+\end{center}
+其中 S 为起点，F 为安全冰格，H 为冰洞，G 为目标。定义状态 $s=4r+c\in\{0,\ldots,15\}$，方向沿用 Gym 的编号 $a\in\{0,1,2,3\}$，依次对应左、前、右、后，前方为行号增大的方向。进入 H 或 G 时回合终止。到达 G 获得奖励 1，其余常规奖励为 0，最多运行 100 步。因 S 到 G 的曼哈顿距离为 6，能够无碰撞达到 G 的六步路径即为最短路径。
+
+\subsection{三类转移概率模型}
+设 $f(s,a)$ 表示执行方向 $a$ 后的位置，越界时返回原位置。令侧滑总概率为 $p$，三个候选动作分别为 $a-1,a,a+1$（按模4计算），则标准随机转移为
+\begin{equation}
+ P(s'|s,a)=(1-p)\,\mathbf{1}_{s'=f(s,a)}+\frac{p}{2}\sum_{b\in\{a-1,a+1\}}\mathbf{1}_{s'=f(s,b)}.
+\end{equation}
+确定性模式取 $p=0$，标准随机模式取 $p=2/3$，使三个方向各以 $1/3$ 概率执行。按照第16周说明文档，为防止实物飞出场地，引入 Guarded 模式。在候选动作中剔除越界项，将剩余概率重新归一化。若候选方向只有一个有效项，则执行该方向。边界保护改变了状态转移概率，因此单独训练与评测该环境。
+
+标准 Gym 的随机模式在靠边处可能原地停留，实机模式采用选择合法方向后执行单次运动。若仿真已采样实际动作，飞行程序直接执行该结果，避免在环境中重复采样侧滑。
+
+\subsection{有限时域成功概率}
+对于固定策略 $\pi$，构造状态转移矩阵 $P_\pi$。初始分布在 S 上的质量为1，每步令 $\boldsymbol{d}_{t+1}=\boldsymbol{d}_tP_\pi$，累加流入 G 的概率作为成功率，流入 H 的概率作为失败率，随后清零终止状态。第100步后仍存活的概率是超时率。对所有可选动作执行剩余步数递推
+\begin{equation}
+ V_{k+1}(s)=\max_a\sum_{s'}P(s'|s,a)\bigl[\mathbb{1}_{s'=G}+\mathbb{1}_{s'\notin\{H,G\}}V_k(s')\bigr],\quad V_0=0,
+\end{equation}
+计算理论成功率上限。标准随机模式的 100 步上限为 $74.42\%$，Guarded 模式为 $81.00\%$。有限时域最优策略可显式依赖剩余步数，学习实验采用定常策略。
+
+\section{强化学习算法与实验设置}
+\subsection{表格强化学习}
+\textbf{Q-learning} 以 $Q(s,a)$ 表示未来累计回报，通过动作价值的时序差分迭代学习最优策略。
+\begin{equation}
+Q(s,a)\leftarrow Q(s,a)+\alpha\left[r+\gamma(1-d)\max_{a'} Q(s',a')-Q(s,a)\right].
+\end{equation}
+其中 $d$ 表示是否到达终止状态。训练采用 $\epsilon$-greedy 探索，验证与测试采用贪婪策略。4×4 地图只需 16×4 个 Q 值，内存和计算代价很低。
+
+\textbf{Expected SARSA} 在非终止状态将最大 Q 值替换为当前行为策略的期望价值
+\begin{equation}
+ \sum_{a'}\pi_\epsilon(a'|s')Q(s',a')=(1-\epsilon)\max_{a'}Q(s',a')+\frac{\epsilon}{4}\sum_{a'}Q(s',a').
+\end{equation}
+训练过程中考虑了探索动作造成的风险。测试时仍采用贪婪动作，由此可能产生与纯 Q-learning 不同的风险和速度取舍。
+
+\textbf{Dyna-Q} 每次实际交互后，根据观察到的状态转移次数构建经验转移分布 $\hat P$，额外执行 8 次随机状态动作规划更新。通过重用已知经验提高训练效率，缺点是额外保存模型并增加计算。
+
+\subsection{深度强化学习}
+DQN 使用 one-hot 状态向量作为输入，经过两个各64单元的全连接 ReLU 隐藏层，输出四个动作的 Q 值。经验回放容量为40000，批量大小256，在线网络使用 Adam 优化，损失采用 Huber 损失。每125次更新将在线网络参数复制至目标网络。DQN 与 Double DQN 的非终止目标分别为
+\begin{align}
+ y_{\mathrm{DQN}}&=r+\gamma\max_{a'}Q(s',a';\theta^-),\\
+ y_{\mathrm{DDQN}}&=r+\gamma Q\left(s',\arg\max_{a'}Q(s',a';\theta);\theta^-\right).
+\end{align}
+终止状态令 $y=r$。Double DQN 将在线网络选动作与目标网络估值解耦，有助于缓解最大化操作造成的价值过大估计。
+
+\subsection{实验对照及复现协议}
+\begin{table}[H]\centering
+\caption{主要训练设置}
+\begin{tabularx}{\textwidth}{p{4cm}X X}\toprule
+设置 & 表格算法 & 深度算法\\\midrule
+交互预算 & 160000 步/种子 & 40 并行环境×4000轮\\
+随机种子 & \multicolumn{2}{l}{11、23、37、51、79}\\
+衰减因子 & 0.995（加权 0.99） & 0.995\\
+学习率 & 访问次数衰减，最小 0.015 & Adam 0.001\\
+探索率 & 1.0 线性降至 0.06 & 1.0 线性降至 0.06\\
+检查点 & \multicolumn{2}{l}{每8000步记录一次，共20次}\\
+验证 / 测试 & \multicolumn{2}{l}{1500回合验证，10000回合独立测试/种子}\\
+硬件 & Windows CPU & Linux RTX 4090，Torch 2.7.1+cu126\\\bottomrule
+\end{tabularx}
+\end{table}
+对照包括均匀随机动作、已知动力学下的价值迭代以及精确有限时域上限。验证集中优先选择成功率高且平均步数短的检查点，加权任务则按成功奖励减去加权代价选择。测试随机流与验证、训练相互独立。部署策略在各训练种子中按验证得分选择，未使用测试结果挑选模型。所有仿真均可从保存的策略和随机种子复现。
+
+\clearpage
+\section{4×4 主实验结果}
+\begin{table}[H]\centering\small
+\caption{独立测试成功率，单位为\%（跨训练种子的均值 $\pm$ 样本标准差）}
+\begin{tabular}{lrrrr}\toprule
+算法 & 种子数 & Deterministic & Stochastic & Guarded\\\midrule
+\coreRows
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{success_comparison.png}
+\caption{基础算法在三种环境中的独立测试成功率。VI 为价值迭代参考。}
+\end{figure}
+
+确定性环境中，Q-learning、Expected SARSA 和 Dyna-Q 在五个种子上均达到最短可行路径。随机动作成功率仅约1.4\%，说明直接执行随机控制难以满足安全飞行要求。标准随机环境中，Q-learning 和 Dyna-Q 的测试成功率均为73.99\%，解析值74.02\%，接近74.42\%的有限时域上限。Guarded 环境下相应测试成功率为81.35\%，解析值80.95\%，接近81.00\%的理论上限。蒙特卡罗抽样误差解释了少量经验成功率超过理论值的现象。
+
+\begin{table}[H]\centering\small
+\caption{Q-learning 策略安全性与效率统计（五种子平均）}
+\begin{tabular}{lrrrrr}\toprule
+环境&解析成功率(\%)&冰洞率(\%)&超时率(\%)&平均步数&成功回合步数\\\midrule
+\qRows
+\bottomrule\end{tabular}
+\end{table}
+Guarded 相对标准随机环境的解析成功率提升约6.93个百分点，超时率由9.99\%降至1.73\%，平均步数从44.65减至29.04。边界过滤减少原地等待，但不能消除滑入冰洞的概率，因此随机飞行演示允许失败和重新试验。
+
+\subsection{收敛过程及性能分析}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{learning_curves.png}
+\caption{随机环境验证成功率随环境交互次数变化。阴影为种子间标准差。}
+\end{figure}
+五类算法均在执行探索和贪婪策略评估的过程中学习到有效策略，曲线出现阶段性波动。Expected SARSA 在两个随机环境中的最终成功率略低于 Q-learning，成功与全部回合的平均步数也较短，说明其策略倾向更快结束，但引入更多冰洞风险。Dyna-Q 在 16 状态任务中与 Q-learning 达到相同的最优级别表现，其经验模型规划的优势主要体现在充分利用交互样本，规划也消耗额外计算。图中比较基于相同真实交互预算，Dyna-Q 的内部规划次数额外计入其计算工作量。
+
+\subsection{深度算法稳定性与奖励塑形}
+标准 DQN 在确定性环境的五次训练均成功。Double DQN 基线在两次种子下未得到成功的贪婪策略，反映稀疏奖励、函数逼近、较高折扣和动作价值差距较小可能造成错误循环。目标网络及双网络解耦不能保证有限预算下每次收敛。在随机模式下两种深度算法均能达到较高成功率，小地图上的精确 Q 表已经足够。为提高确定性 Double DQN 的稳定性，进一步尝试与8×8扩展相同的势函数奖励塑形，保持交互预算和种子不变。五次训练全部成功，独立测试成功率由60\%提升至100\%，保存的35份深度模型权重均能复现记录的全状态 Q 值。
+\begin{figure}[H]\centering
+\includegraphics[width=.82\textwidth]{deep_shaping.png}
+\caption{确定性深度模型奖励塑形消融。训练检查点之间的非单调波动反映策略稳定性。}
+\end{figure}
+
+\section{策略可视化和飞行轨迹}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{policy_and_paths.png}
+\caption{部署 Q-learning 策略与成功轨迹。箭头指策略期望动作，蓝线为实际访问路径。}
+\end{figure}
+确定性回合的轨迹为 $0\to1\to2\to6\to10\to14\to15$，始终避开冰洞。标准随机和 Guarded 模式中存在反复访问同一状态的情况。图中标准随机模式为种子0的23步成功回合，Guarded 同种子为30步成功回合。动画和逐步 CSV 记录体现了实际执行方向可能与期望方向不同，两类随机环境均展示成功回合并保存了失败回合记录。实机演示时每一步都根据更新后的当前格重新选择动作，策略可以应对部分随机偏移。
+
+\subsection{不同侧滑强度下的鲁棒性}
+\begin{figure}[H]\centering
+\includegraphics[width=.87\textwidth]{slip_robustness.png}
+\caption{不同训练模式的最优级别 Q-learning 部署策略在不同侧滑强度下的精确成功率。实线为标准转移，虚线为边界保护。}
+\end{figure}
+将确定性训练策略直接放到 $p=2/3$ 的标准随机环境，精确成功率仅3.75\%。随机训练策略在确定性环境的成功率为0，因为其部分动作依赖侧滑实现向其它安全格移动。随机策略利用边界形成安全缓冲，并在靠近冰洞处避免危险方向，体现出训练转移分布与实际飞行模型匹配的重要性。实际侧滑概率变化时应重新估计转移分布或训练适应多个扰动水平的策略。
+
+\section{开放式扩展实验}
+\subsection{加权最短安全路径}
+在 4×4 确定性地图设安全格1、2、6的进入代价为5，其余格代价为1。奖励增加进入代价惩罚
+\begin{equation}
+ r(s,a,s')=\mathbb{1}_{s'=G}-0.025 w(s').
+\end{equation}
+该设置模拟局部风场强度、耗电量或飞行风险。采用相同算法预算训练加权策略，将加权环境统一用于无权训练策略与加权训练策略交叉评估。
+\begin{figure}[H]\centering
+\includegraphics[width=.91\textwidth]{weighted_paths.png}
+\caption{无权训练得到的路线与考虑格权重后的安全路线。}
+\end{figure}
+\begin{table}[H]\centering
+\begin{tabular}{lrrrr}\toprule
+训练奖励 & 成功率 & 步数 & 加权代价 & 代价下降\\\midrule
+仅目标奖励&100\%&6&18&--\\
+目标奖励与格代价&100\%&6&6&66.67\%\\\bottomrule
+\end{tabular}
+\end{table}
+两条路径的实际长度相同，说明最低代价路径还取决于沿途风险和能量开销。加权策略从起点先向前到4，再经8、9、10、14抵达15，成功避开全部高代价格。真实应用中可通过飞行日志标定格权重。
+
+\subsection{8×8 地图与稀疏奖励消融}
+将状态空间扩大至64，动作数保持4。确定性地图最大回合长度为150步。由于每一步只有终点才能提供正奖励，早期探索难以到达目标。基线 Q-learning、Expected SARSA 在五个种子中均未成功，Dyna-Q 仅一个种子成功。将曼哈顿距离 $D(s,G)$ 引入非终止状态势函数
+\begin{equation}
+ \Phi(s)=0.04\,[D(S,G)-D(s,G)],\quad \Phi(G)=\Phi(H)=0,
+\end{equation}
+并用 $r'=r+\gamma\Phi(s')-\Phi(s)$ 进行训练。对未截断的轨迹，折扣势函数项望远镜式抵消，终止势为零，原任务的目标保持一致。超时回合存在尾项，因此所有成功率、步数与代价仍按原始奖励和实际任务独立评价。
+
+\begin{figure}[H]\centering
+\includegraphics[width=.8\textwidth]{large_shaping.png}
+\caption{8×8 稀疏目标奖励与势函数塑形策略的独立测试结果。}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=.65\textwidth]{large_policy.png}
+\caption{8×8 势函数塑形 Q-learning 策略及十四步最短安全路径。}
+\end{figure}
+奖励塑形使得三种表格算法在所有五个种子中成功率均为100\%，均可在14步到达目标。8×8 状态空间下，势函数提供了早期探索方向，并通过终止冰洞的势函数处理避免将靠近目标的失败状态错误视为成功。这一结果说明奖励设计可显著改善交互效率。其前提是可以从地图获得目标方向，未知地图中应结合在线建图、探索奖励或学习得到的价值估计。
+
+\subsection{8×8 加权障碍与随机风场联合任务}
+进一步将8×8冰湖设计为具有高耗能走廊和障碍风险区的复杂地形。普通安全格代价为1，紧邻冰洞的安全格代价为3，顶部及右侧高耗能走廊代价为5。随机飞行采用越界过滤，侧滑总概率设为 $p=0.25$。奖励同时考虑到达目标、飞行代价和冰洞风险
+\begin{equation}
+r(s,a,s')=\mathbb{1}_{s'=G}-0.008w(s')-0.4\mathbb{1}_{s'\in H}.
+\end{equation}
+训练时各算法均使用320000次环境交互，五个独立种子。对照包括在确定性地图训练的最短路径策略、仅优化到达率的抗风策略、加权 Q-learning、加权 Expected SARSA、加权 Dyna-Q，并以已知动力学的加权价值迭代为参考。所有最终策略统一在相同随机、加权地图上各测试10000回合。使用 $U=P_G-0.008\mathbb{E}[C]-0.4P_H$ 衡量风险与成本联合效用，避免将快速失败而消耗较少的策略误认为优良策略。
+\begin{table}[H]\centering\small
+\caption{加权8×8随机风场跨五种子测试结果（价值迭代为单确定策略参考）}
+\begin{tabular}{lrrrrr}\toprule
+策略&成功率(\%)&冰洞率(\%)&平均步数&累计代价&联合效用\\\midrule
+确定性最短路径 Q &61.92&38.08&15.83&59.90&-0.012\\
+随机风场 Q（目标奖励）&99.65&0.34&30.10&125.19&-0.006\\
+加权 Q &98.24&1.76&24.90&96.55&0.203\\
+加权 Expected SARSA&39.01&60.99&16.38&35.24&-0.136\\
+加权 Dyna-Q&97.72&2.28&24.81&95.77&0.202\\
+加权 Q（无塑形）&98.07&1.93&24.95&96.61&0.200\\
+加权价值迭代参考&97.83&2.17&24.70&95.65&0.204\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{advanced_comparison.png}
+\caption{复杂场景中到达率、累计代价和风险成本联合效用的多目标对比。}
+\end{figure}
+与确定性策略直接迁移相比，加权 Q-learning 在相同风场下的成功率提高36.32个百分点。在仅优化成功率的随机 Q-learning 对照中，成功率虽略高，但为了减少冰洞风险付出了更多绕行代价。加权 Q-learning 将平均路径成本从125.19降至96.55（下降22.87\%），平均步数从30.10降至24.90。加权 Dyna-Q 达到与价值迭代参考相近的联合效用。Expected SARSA 在该风险敏感带权任务中的训练行为策略考虑持续探索，导致测试策略的取舍偏向过早终止，说明该算法的结果对探索安排及奖励设计均较敏感。
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{advanced_routes.png}
+\caption{同一随机种子下三种策略的8×8完整轨迹。黄色为较高代价冰格，红色为冰洞。}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=.94\textwidth]{advanced_wind_sweep.png}
+\caption{训练侧滑概率0.25时学习策略迁移至其它风扰动强度的解析性能。}
+\end{figure}
+将所有已训练策略交叉评测在 $p\in\{0,0.1,0.25,0.4,0.5,2/3\}$ 的随机动力学中。侧滑概率增加到0.4时，确定性最短路径策略成功率降到36.59\%，加权 Q-learning 仍为89.51\%，仅优化到达率的抗风策略达到96.77\%。代价敏感目标在训练风场附近收益最明显，扰动强度超出训练范围后，安全和能耗之间的权衡发生变化。这说明实际控制可按估计风况切换对应策略或使用多风况联合训练。
+
+\subsection{完整飞行及探索过程视频}
+所有动画按实际仿真状态和采样动作逐步渲染。确定性、标准随机和带边界保护随机模式分别生成完整MP4轨迹，随机模式同时展示固定失败种子的回合。额外录制一次独立的真实在线 Q-learning 训练，固定种子61，连续3000回合，保存所有训练回合是否成功以及预先固定的八个回合（1、21、101、301、601、1201、2001、3000）的完整状态、选择动作、实际动作和访问计数，表现从早期探索失败到逐步学会安全路径的过程。最终100个训练回合成功率53\%，这包含仍在使用 $\epsilon=0.06$ 的探索行为。训练结束时再关闭探索，用最终Q表及独立演示种子运行完整贪婪轨迹。上述探索视频用于过程解释，主实验量化结论仍来自五种子独立测试。
+\begin{figure}[H]\centering
+\includegraphics[width=.86\textwidth]{results/videos/advanced_preview.png}
+\caption{8×8加权避障、随机扰动、累计代价与实际运动的MP4渲染画面。}
+\end{figure}
+
+\section{无人机飞行控制与实时显示}
+\subsection{控制架构}
+训练与运行分别保存状态策略及 Q 值，飞行程序无需重新训练。每次执行循环先读取当前估计状态，根据贪婪策略选择期望动作，随机模式采样一个合法实际动作，将其转换为无人机的左移、前进、右移或后退指令。等待运动稳定后，以格中心为单位更新当前格号，追加轨迹并绘制地图。达到目标、冰洞或最大步数后执行降落。物理控制接口沿用第13周 UAV 课程接口，使用 $\mathtt{FH0C:COMx}$ 标识遥控器串口。
+
+\begin{center}
+\setlength{\fboxsep}{7pt}
+\fcolorbox{ink}{light}{当前位置 $s$} $\longrightarrow$
+\fcolorbox{ink}{light}{策略 $\pi(s)$} $\longrightarrow$
+\fcolorbox{ink}{light}{侧滑/边界判断}\\[.6em]
+$\downarrow$\\[.4em]
+\fcolorbox{ink}{light}{实时地图与日志} $\longleftarrow$
+\fcolorbox{ink}{light}{位置更新} $\longleftarrow$
+\fcolorbox{ink}{light}{运动指令与稳定等待}
+\end{center}
+
+\subsection{电脑端可视化}
+本地 GUI 显示网格颜色、各状态的贪婪动作、无人机当前位置、目标、步数、飞行轨迹和逐步动作日志。独立设备驱动可接入 GUI。课程平台常用内置 Python 库依赖 JavaScript 桥接，实际接口在 PhantasyIsland 6.0.4 内提供，因此额外导出不依赖 Gym 和 tkinter 的平台脚本。每个动作完成后在控制台打印 4×4 格号地图、当前位置、累计轨迹、策略方向、执行方向及目标，并读取原始位置遥测。该方法满足第16周说明文档中根据运动指令判断格位置的方案。
+\begin{figure}[H]\centering
+\includegraphics[width=.9\textwidth]{gui_demo.png}
+\caption{实际启动本地飞行 GUI 的仿真截图，确定性策略在第6步抵达目标 S15。}
+\end{figure}
+
+\subsection{实机验收步骤及位置误差}
+\begin{enumerate}
+\item 对实际冰湖场地确认起点、目标、边界和四个冰洞编号，测量相邻格中心距离，将无人机机头朝向行号递增方向。以实际测量填入 \code{CELL\_CM}，选用匹配的高度、速度与等待时间。
+\item 在平台模拟模式下先验证基本起降、单格方向和地图显示。确认教师在场、电池电量、遥控器、串口及净空后，切换实机模式，使用相同的动作编号。
+\item 先执行确定性策略，记录路径及终点降落。复位后执行 Guarded 随机策略，随机实际动作和格号更新使用同一采样结果。录制无人机与电脑实时显示。
+\item 如果出现实际格位置与命令推算不一致的情况，应暂停实验并重新标定。可参考第14周 AprilTag 识别与第16周串口视觉说明，在每格配置可识别标签，检测到标签后对估计状态进行校正。
+\end{enumerate}
+目前验证覆盖了 300 次模拟飞行、边界保护与动作状态匹配、运动异常后的降落调用，以及内置程序在两套 SDK 模拟对象中的起降和地图输出。由于当前工作环境未连接教室的实体无人机，真实飞行及视觉定位精度需现场验收。实际实验的运动指令反馈可能因环境和固件存在误差，屏幕位置明确标注为基于指令推算的格位置，原始遥测供现场核对。
+
+\subsection{课程原生模拟平台 SDK 实测}
+在已安装的 PhantasyIslandV2 6.0.4 上选择模拟模式，使用内置 Python 3.10.2 和 COM5。先进行起降与20 cm左右移动校准，遥测依次为 (20,50,0)、(20,50,100)、(40,50,100)、(20,50,100) cm，最终降落高度接近0。随后加载确定性策略完整飞行脚本，在内置场景起飞区映射25 cm格距的逻辑4×4冰湖。每次执行绝对坐标指令 \code{goto} 后轮询 \code{get\_position}，容差6 cm且误差未满足前不会进入下一个状态。实测六步轨迹为 $0\to1\to2\to6\to10\to14\to15$，平台输出 RunComplete。
+\begin{table}[H]\centering\small
+\caption{原生SDK确定性完整飞行位置反馈，单位cm（小数遥测为截图转录近似值）}
+\begin{tabular}{rrrrrr}\toprule
+步数&格号&目标 $(x,y)$&反馈 $(x,y)$&高度&结果\\\midrule
+0&0&(20,50)&(20,50)&100&起飞\\
+1&1&(20,75)&(20,75)&100&通过\\
+2&2&(20,100)&(20,100)&100&通过\\
+3&6&(45,100)&(44.04,100)&100&通过\\
+4&10&(70,100)&(65.02,100)&100&通过\\
+5&14&(95,100)&(95,100)&100&通过\\
+6&15&(95,125)&(95,125)&100&到达\\
+降落&15&(95,125)&(95,125)&约0&完成\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=.96\textwidth]{results/platform_sdk/02_确定性全程成功.png}
+\caption{实际课程平台模式与控制台终态截图，记录S15目标位置、六步路径和降落反馈。}
+\end{figure}
+降落接地时平台给出 ground 接触提示。内置场景还完成了五组原生模拟，其中4×4标准随机与边界保护分别用20步、18步到达。另三组为8×8策略，格距16 cm。下节用相同策略和种子在放大的自定义地图复测。视频06为早期平台采样片段，视频08为离线串口回放，新增全程录屏单独存放。
+
+\clearpage
+\subsection{彩色冰湖实测与同种子对照}
+在课程平台导入“加权冰湖8x8.json”，将第 $8r+c$ 格映射到 $(80+60r,80+60c)$ cm，航高50 cm，速度设为75 cm/s。浅蓝、米黄、橙色格的进入代价分别为1、3、5，绿色终点计1，起点初始不计费，重复进入照计。红色冰洞由程序判定，场景中的色块没有实体碰撞体。侧滑由脚本抽样，平台执行位移并回传位置。
+
+\begin{table}[H]\centering
+\caption{自定义地图的三次完整飞行。种子均为2，终点坐标均为$(500,500)$ cm。}
+\begin{tabular}{lrrrrrr}\toprule
+策略 & 侧滑率 & 步数 & 水平路程(m) & 代价 & 入洞次数 & 接地高度(cm)\\\midrule
+加权 Q &25\%&24&14.4&90&0&0.012\\
+固定 Q &50\%&30&18.0&102&0&0.011\\
+自适应 Q &50\%&24&14.4&90&0&0.011\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=.415\textwidth]{results/platform_sdk/color_1228/c05_fixed50_map.png}\quad
+\includegraphics[width=.415\textwidth]{results/platform_sdk/color_1228/c03_adaptive_map.png}
+\caption{同一侧滑率下的固定策略（左）和自适应策略（右）。蓝线连接录屏识别出的停留格，往返线段会重叠。水平路程按格距乘步数计算。}
+\end{figure}
+两组前7步都到达12号格。第8步，固定策略进入13号格，随后在中部多次折返。自适应策略回到4号格，沿上沿向右飞行。自适应策略最终估计侧滑率为51.261\%，本轮少走6步（20\%），代价少12（11.76\%）。该差值仅描述种子2。多种子统计见后文，成功率提高时平均代价也可能上升。
+
+\begin{figure}[H]\centering
+\includegraphics[width=.70\textwidth]{results/platform_sdk/color_1228/console.png}
+\caption{自适应组平台终态。控制台给出第63格、代价90、降落坐标和完成标志。}
+\end{figure}
+全程原片以每秒8次抽样定位红色机身，按飞行高度校正投影，同一格的停留点合并为格号序列。三条序列逐格核对通过。原片、同步标注版和时间表见 \code{results/platform\_sdk/color\_1228/}。
+
+\clearpage
+\subsection{预算有限时，如何选择安全路径？}
+彩色地图的权重可以模拟不同路段的资源消耗。这里把任务改为在给定预算内抵达终点，预算单位为入格代价，尚无电流或电压标定。无扰动最短路为14步，最低总代价为28。每步至少扣1，允许刚好用完预算到达，无法支付下一格时终止。
+
+以格号 $s$ 和剩余预算 $b$ 为状态，令 $V_b(G)=1$，冰洞与负预算的值为0。普通格按预算从小到大递推
+\[
+ V_b(s)=\max_a\sum_{s'}P(s'\mid s,a)V_{b-c(s')}(s').
+\]
+对照覆盖两种边界规则、七档侧滑率、十档预算和五种策略，共700组。策略包括按步数和按权重求最短路、固定加权 Q、按25\%侧滑规划的策略和按实际侧滑率规划的策略。两条最短路基线每次从当前位置重新选路。预算规划已知转移模型，提供该目标的理论上界。另用六组各5000次随机模拟复核，最大绝对偏差小于0.70个百分点。
+
+\begin{figure}[H]\centering
+\includegraphics[width=.99\textwidth]{results/platform_sdk/energy/stress.png}
+\caption{边界保护下的预算曲线和封路实验。右图每格对应一次独立实验，颜色反映预先得知该处新增冰洞后，重新规划相对沿用原策略的到达率增益。}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{预算80、边界保护下的精确到达率（\%）}
+\begin{tabular}{lrrrrr}\toprule
+侧滑率 & 等步长最短路 & 加权最短路 & 固定 Q & 25\%模型规划 & 匹配模型规划\\\midrule
+25\% &21.75&23.07&40.92&70.34&70.34\\
+50\% &1.65&1.78&11.98&18.75&18.98\\\bottomrule
+\end{tabular}
+\end{table}
+在预算80的条件下，依次把52个普通格中的一个改成冰洞，保持其他格子的代价不变。25\%侧滑时，重新规划使平均到达率由51.26\%升至63.44\%。50\%侧滑时仅由13.57\%升至15.11\%。两档中，封闭39号格后重新规划的到达率最低，分别为34.65\%和2.80\%。该格位于右侧通往目标的走廊，绕行会增加靠近冰洞的次数。
+
+\textbf{平台复测。} 在同一彩色地图上载入预算80、侧滑率50\%的策略表，按当前位置和剩余预算查表。原种子2在第9步由11号格向右下达指令，实际向前滑入19号冰洞，代价27。此时仍余53，失败原因是侧滑。为展示完整到达过程，另从0开始顺序筛选出首个成功种子7。该次经过55号格后退回47号格，再经55号格抵达终点，共16步，代价64。两次均自动降落，完成标志只代表脚本结束。选例不用于估计总体成功率。
+
+完整录屏由 Windows 窗口捕获和 FFmpeg 生成，取样跟踪机身后叠加轨迹。原片、标注版与逐格时间表位于 \code{results/platform\_sdk/energy/}。复现实验依次执行 \code{energy.py} 和 \code{stress.py}。
+
+\input{integration_report.tex}
+
+\section{问题、解决方案与后续改进}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{3.1cm}X X}\toprule
+实验问题 & 原因与观察 & 解决方案\\\midrule
+训练环境与实机转移差异&标准 Gym 越界时原地停留，课程实机要求过滤越界方向&独立训练 Guarded 转移核，保证每次动作合法，精确核验概率\\
+随机模式飞行失败&随机侧滑在邻近冰洞处存在不可避免风险&学习随机策略，展示成功和失败样例，实时闭环更新离散决策\\
+8×8 训练不收敛&稀疏终点奖励及探索困难，基线策略可能循环&加入基于目标距离的势函数塑形，保持独立测试指标\\
+深度 Q 值波动&神经网络共享参数，有限预算下训练不稳定&目标网络、经验回放、Huber 损失、双 Q 目标与奖励塑形消融\\
+物理位置漂移&运动指令推算存在累计误差，侧风与电量改变运动效果&减速、稳定等待、位置遥测核对，可进一步采用 AprilTag 纠偏\\
+平台 SDK 不可独立导入&课程内置 Python 依赖应用桥接&导出纯 Python 单文件供平台加载，另保存本地仿真 GUI\\\bottomrule
+\end{tabularx}
+\end{table}
+从实验结果看，表格强化学习适合状态空间小、动作离散的任务，具有可直接查看每个格的动作价值、计算成本低、易于部署和排错等优点，局限在于状态维度增大时 Q 表规模迅速增长。Expected SARSA 更贴近训练时行为策略，Dyna-Q 可以用已交互信息进行内部规划，深度方法可将输入拓展到图像或连续传感特征。对本实验的小规模网格，深度网络的额外参数和训练波动使其优势有限。实际复杂飞行任务可将 AprilTag、视觉位置或传感器融合结果作为状态输入，并考虑不同持续侧风、能量约束和动作执行误差。
+
+\section{复现与验收说明}
+\subsection{环境和训练命令}
+在代码目录下安装 Python 3.12 和依赖。表格训练和全部评价可直接在 CPU 上完成。需要复现深度实验时使用支持 CUDA 的 PyTorch，本次训练使用远端 RTX 4090。结果目录已经包含模型、全部种子历史、独立测试数据和图表，可直接启动可视化。
+\begin{lstlisting}[language=bash]
+python -m venv .venv
+# Activate: Windows .\.venv\Scripts\Activate.ps1
+# Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python train.py
+python deep_train.py --device cuda --updates 4000 --seeds 5
+python deep_train.py --device cuda --updates 4000 --seeds 5 --resume --shaped-deterministic
+python analyze.py
+python platform_export.py
+python verify.py
+python advanced.py
+python advanced_figures.py
+python platform_native.py
+python render_flights.py
+python verify_advanced.py
+python render_isometric.py
+python budget.py
+python adaptive_wind.py
+python verify_bridge.py
+python station.py
+\end{lstlisting}
+在已激活环境的命令行依次运行以下可视化命令，点击开始即可实时显示。
+\begin{lstlisting}[language=bash]
+python demo.py --mode deterministic --seed 0
+python demo.py --mode stochastic --seed 0
+python demo.py --mode guarded --seed 0
+python flight_bridge.py --mode guarded --seed 3
+python flight_bridge.py --mode wind8 --source adaptive
+\end{lstlisting}
+\subsection{代码及结果文件}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{p{5.4cm}X}\toprule
+文件 & 用途\\\midrule
+\code{lake.py} & 冰湖动力学、奖励、Gym 一致性、解析及随机评估\\
+\code{train.py} & 表格强化学习及规划对照、加权、8×8 扩展\\
+\code{deep\_train.py} & DQN 与 Double DQN，GPU 训练和奖励塑形\\
+\code{demo.py} & 本地实时 GUI 与逐步执行、轨迹 CSV\\
+\code{platform\_export.py} & 根据保存策略生成平台内置飞行脚本\\
+平台内置飞行程序.py & PhantasyIsland 导入文件，默认 dry 模式\\
+\code{analyze.py}、\code{verify.py} & 结果统计、绘图、动画、数值与软件链路验证\\
+\code{results/tabular.json} & 表格实验五种子训练与独立测试原始数据\\
+\code{results/deep.json} & 深度模型训练历史、动作价值、部署策略与测试指标\\
+\code{results/models/} & 深度网络参数文件（PyTorch）\\
+\code{results/summary.csv} & 全实验汇总，独立测试的成功率、标准差、冰洞率、超时、步数、成本\\
+\code{results/robustness.csv} & 不同侧滑概率下的解析成功率与风险\\
+\code{results/flight\_logs/} & 可复现的仿真飞行轨迹，包括失败示例\\
+\code{results/*\_simulation.gif} & 三种模式成功仿真轨迹动画\\
+\code{advanced.py}、\code{advanced\_figures.py} & 复杂8×8加权风场训练、代价消融与风况迁移分析\\
+\code{platform/} & 原生SDK飞行程序、可导入平台的原创自定义场景\\
+\code{results/advanced/} & 加权风场五种子数据、统计与六风况扫描\\
+\code{results/platform\_sdk/} & 真实课程平台起降、六步飞行截图与遥测\\
+\code{results/videos/} & 八部MP4，含完整轨迹、探索、原生实测片段和离线串口回放\\
+\code{team/} & 组员仓库的本地整合副本、网页地面站与协议测试\\
+\code{results/integration/} & 飞行配对、步数限制、风况估计及故障注入明细\\
+\code{README.md} & 完整验收和运行步骤\\\bottomrule
+\end{tabularx}
+\end{table}
+本报告配套源码与原始结果一并提交，完整数据保存在 JSON 和 CSV 文件中。实际展示之前应根据验收场地调整飞行格距与串口，实际完成无人机飞行后保存飞行影像与现场验证记录。
+
+\section{结论}
+在4×4地图中，不同策略均能找到六步最短路，但同样的步数可能对应6或18的路径代价。随机任务还受步数上限影响，不能将100步的到达率直接套用于短时演示。在8×8联合任务中，11档风况下在线估计策略的平均到达率为96.33\%，代价高于固定加权 Q。对现场演示，优先采用已核验的4×4固定策略。课程模拟器已完成确定性航线，实体飞行仍需标定坐标并留存双模式同框录像。
+
+\section*{课程资料}
+\begin{enumerate}
+\item 智能工程学院古博教师课件，《深度强化学习在无人机飞行控制上的应用》，第16、17周实验内容，第37--39页。
+\item 第十六周说明文档，《判断无人机当前位置》《完成 Stochastic 模式下的实机飞行演示》。
+\item 第13周《无人机越障》实验手册，PhantasyIsland 6.0.4 与 UAV 控制接口。
+\item 第14周《OpenMV 实验》手册，AprilTag 检测与识别方法。
+\item 无人机飞越冰湖实验手册，《环境的安装和配置》。
+\item 项目贡献者，\href{https://github.com/cocoNL/FrozenLake-Drone/tree/1a0aa2e193a8f9e14ae93daa3e59f15d58c4c69e}{FrozenLake-Drone 源码、模型与协议文档}，基准提交 \code{1a0aa2e}，许可文件见 \code{team/LICENSE}。
+\end{enumerate}
+\end{document}

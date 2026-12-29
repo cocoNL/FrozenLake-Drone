@@ -111,6 +111,9 @@ def _cmd_demo(args: argparse.Namespace) -> int:
     bp = BoundaryPolicy(args.boundary_policy) if args.boundary_policy else bundle.boundary_policy
 
     if args.backend == "real":
+        if not arena.calibrated or not args.port or args.port != arena.serial.port or args.allow_mismatch:
+            print("实机需要标定配置、匹配的串口和严格模型检查，建议使用主目录 flight_bridge.py。", file=sys.stderr)
+            return 2
         if not args.confirm_real_flight:
             print(
                 "[SAFETY BLOCK] 启用真实串口控制必须同时显式传入 --confirm-real-flight，"
@@ -139,6 +142,9 @@ def _cmd_demo(args: argparse.Namespace) -> int:
         strict_compatibility=not args.allow_mismatch,
     )
     ep = runner.run_to_completion()
+    if args.backend == "real" and runner.in_air and runner.connected:
+        runner.abort_and_land("命令行无人工恢复界面，停止移动并请求降落")
+        ep = runner.build_episode_record()
     print(
         f"Mission {ep.episode_id} | map={ep.map_name} mode={ep.mode} bp={ep.boundary_policy} "
         f"backend={ep.backend} outcome={ep.outcome} steps={ep.total_steps} slips={ep.slip_count} "

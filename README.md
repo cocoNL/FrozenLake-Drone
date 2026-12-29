@@ -1,5 +1,7 @@
 # FrozenLake-Drone｜无人机飞越冰湖强化学习控制系统
 
+[加权冰湖与预算规划实验](experiments/README.md) · [实验报告](experiments/实验报告.pdf) · [五组仿真回看](experiments/results/platform_sdk/energy/play.html)
+
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 中山大学智能工程学院 · 智能机器人实验（第 16～17 周大作业）

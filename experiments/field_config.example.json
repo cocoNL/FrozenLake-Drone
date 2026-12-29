@@ -1,0 +1,28 @@
+{
+  "arena_name": "现场标定后另存为 field_config.json",
+  "calibrated": false,
+  "serial": {
+    "port": "",
+    "baudrate": 500000,
+    "resend_interval_sec": 0.1,
+    "telemetry_stale_sec": 0.8
+  },
+  "cell_size_cm": 54,
+  "takeoff_height_cm": 70,
+  "cruise_speed_cm_s": 30,
+  "step_settle_sec": 2.5,
+  "command_ack_timeout_sec": 3.0,
+  "motion_timeout_sec": 6.0,
+  "min_battery_voltage_v": 3.65,
+  "ground_altitude_max_cm": 12,
+  "heading_preset": "course_pdf_pilot_view",
+  "xy_calibrated": false,
+  "body_right_xy": [1, 0],
+  "body_forward_xy": [0, 1],
+  "xy_tolerance_cm": 12,
+  "height_tolerance_cm": 12,
+  "max_steps": 20,
+  "max_air_seconds": 90,
+  "apriltag": {"enabled": false, "vision_mode": 3, "sample_window_sec": 0.8, "min_consistent_samples": 3, "pause_on_mismatch": true},
+  "tag_map": {}
+}
