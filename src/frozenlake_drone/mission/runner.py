@@ -435,7 +435,7 @@ class MissionRunner:
                 else:
                     self.position_uncertain = True
                     self.outcome = EpisodeOutcome.ABORTED
-                    self.notes += " | 降落未确认，请飞手接管：" + res.message
+                    self.notes = f"{self.notes} | 降落未确认，请飞手接管：{res.message}".strip(" |")
         finally:
             if self.connected:
                 try:

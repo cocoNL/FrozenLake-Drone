@@ -112,7 +112,7 @@ def _cmd_demo(args: argparse.Namespace) -> int:
 
     if args.backend == "real":
         if not arena.calibrated or not args.port or args.port != arena.serial.port or args.allow_mismatch:
-            print("实机需要标定配置、匹配的串口和严格模型检查，建议使用主目录 flight_bridge.py。", file=sys.stderr)
+            print("实机需要标定配置、匹配的串口和严格模型检查，建议使用 experiments/flight_bridge.py。", file=sys.stderr)
             return 2
         if not args.confirm_real_flight:
             print(
